@@ -1,3 +1,97 @@
+/* =========================================
+    BANNER DE CATEGORIAS
+   ========================================= */
+
+.page-header-banner {
+    position: relative;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    padding: 35px max(6%, calc((100% - 1200px) / 2));
+    overflow: hidden;
+
+    background-color: #dfc09d;
+
+    /*
+   * Coloque sua imagem em:
+   * assets/img/banner-categorias.jpg
+   */
+    /* background-image:
+        linear-gradient(90deg,
+            rgba(255, 254, 254, 0.25) 0%,
+            rgba(235, 211, 181, 0.08) 43%,
+            transparent 70%),
+        url("../assets/img/banner-categorias.jpg"); */
+
+    background-size: cover;
+    background-position: center 52%;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+    width: 410px;
+    max-width: 100%;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #fffaf4;
+    font-size: 11px;
+}
+
+.breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.breadcrumb i {
+    font-size: 8px;
+}
+
+.breadcrumb span {
+    font-weight: 600;
+}
+
+.page-header-banner h1 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 46px);
+    line-height: 1.1;
+    font-weight: 500;
+    color: #35251a;
+}
+
+.page-header-banner p {
+    max-width: 365px;
+    margin: 0;
+    color: #3f3025;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.banner-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 19px;
+    color: var(--brown);
+}
+
+.banner-divider i {
+    font-size: 13px;
+}
+
+.banner-divider span {
+    width: 105px;
+    height: 1px;
+    background: rgba(120, 59, 28, 0.45);
+}
+
 #orders-container {
   display: flex;
   flex-direction: column;
