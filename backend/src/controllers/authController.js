@@ -4,7 +4,7 @@ const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!email || !email || !password) {
+    if (!name || !email || !password) {
       return res.status(400).json({
         message: "Nome, e-mail e senha são obrigatórios!",
       });

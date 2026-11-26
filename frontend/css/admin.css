@@ -425,3 +425,211 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================
+   NOVO PRODUTO
+======================================== */
+
+.admin-product-form-page .admin-main {
+  min-height: 100vh;
+  background: #f8f5ef;
+}
+
+.admin-product-form-page .admin-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e8ded2;
+}
+
+.admin-product-form-page .admin-content {
+  max-width: 1100px;
+  padding: 32px;
+}
+
+.admin-product-form-page .admin-panel {
+  background: #ffffff;
+  border: 1px solid #e8ded2;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(75, 45, 20, 0.06);
+  padding: 26px;
+}
+
+.admin-product-form-page .admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.admin-product-form-page .admin-form-full {
+  grid-column: 1 / -1;
+}
+
+.admin-product-form-page .admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-product-form-page .admin-form-group > label {
+  color: #493526;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-product-form-page .admin-form-group input:not([type="radio"]),
+.admin-product-form-page .admin-form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #e2d8cd;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #493526;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.admin-product-form-page .admin-form-group input:focus,
+.admin-product-form-page .admin-form-group textarea:focus {
+  border-color: #a87950;
+  box-shadow: 0 0 0 3px rgba(168, 121, 80, 0.12);
+}
+
+.admin-product-form-page .admin-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.admin-product-form-page
+  .admin-form-group.admin-form-full
+  > label:has(input[type="radio"]) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-top: 4px;
+  border: 1px solid #e2d8cd;
+  border-radius: 8px;
+  background: #fffdfa;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-product-form-page
+  .admin-form-group.admin-form-full
+  > label:has(input[type="radio"]):hover {
+  border-color: #a87950;
+  background: #faf5ef;
+}
+
+.admin-product-form-page .admin-form-group input[type="radio"] {
+  accent-color: #8b5e3c;
+  cursor: pointer;
+}
+
+.admin-product-form-page .admin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #eee5dc;
+}
+
+.admin-product-form-page .admin-form-actions button {
+  min-width: 140px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-product-form-page .admin-form-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.admin-product-form-page .admin-form-actions button[type="submit"] {
+  background: #795238;
+  color: #ffffff;
+  border: 1px solid #795238;
+}
+
+.admin-product-form-page .admin-form-actions button[type="submit"]:hover {
+  background: #62412d;
+  border-color: #62412d;
+}
+
+.admin-product-form-page .admin-form-actions button:not([type="submit"]) {
+  background: #ffffff;
+  color: #795238;
+  border: 1px solid #d8c8b8;
+}
+
+.admin-product-form-page .admin-form-actions button:not([type="submit"]):hover {
+  background: #f8f1e9;
+}
+
+.admin-product-form-page #product-image {
+  padding: 10px;
+  border: 1px dashed #cbb9a7;
+  border-radius: 8px;
+  background: #fffdfa;
+}
+
+.admin-product-form-page #product-image::file-selector-button {
+  padding: 9px 14px;
+  margin-right: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #795238;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-product-form-page #product-image::file-selector-button:hover {
+  background: #62412d;
+}
+
+.admin-product-form-page .admin-form-grid {
+  row-gap: 24px;
+  column-gap: 28px;
+}
+
+.admin-product-form-page .admin-form-group {
+  min-width: 0;
+}
+
+.admin-product-form-page .admin-form-group > label {
+  line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  .admin-product-form-page .admin-content {
+    padding: 20px 16px;
+  }
+
+  .admin-product-form-page .admin-panel {
+    padding: 18px;
+  }
+
+  .admin-product-form-page .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-product-form-page .admin-form-full {
+    grid-column: auto;
+  }
+
+  .admin-product-form-page .admin-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-product-form-page .admin-form-actions button {
+    width: 100%;
+  }
+}

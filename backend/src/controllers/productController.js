@@ -93,9 +93,10 @@ const updateProduct = async (req, res) => {
 
     const productSections = sections ? [].concat(sections) : [];
 
-    const image = req.file.length
-      ? `/uploads/products/${req.file.filename}`
-      : undefined;
+    const image =
+      req.files && req.files.length > 0
+        ? `/uploads/products/${req.files[0].filename}`
+        : undefined;
 
     if (!name || price === undefined || stock === undefined) {
       return res.status(400).json({

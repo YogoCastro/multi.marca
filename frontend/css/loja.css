@@ -1091,11 +1091,15 @@
   width: 100%;
 }
 
-.product-buttons .add-to-cart-button,
-.product-buttons .buy-now-button {
+.product-buttons {
+  display: flex;
+  width: 100%;
+}
+
+.product-buttons .add-to-cart-button {
   flex: 1;
+  width: 100%;
   min-width: 0;
-  width: 0;
 }
 
 .product-price {
@@ -1116,7 +1120,7 @@
 
   color: #ffffff;
 
-  font-size: 9.7px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 

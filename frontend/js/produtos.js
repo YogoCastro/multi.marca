@@ -50,33 +50,99 @@ document.addEventListener("DOMContentLoaded", () => {
 ========================================================= */
 
 function renderProducts(productsToRender) {
-  if (!productsContainer) {
-    return;
+  if (productsContainer) {
+    productsContainer.innerHTML = "";
+
+    const category = new URLSearchParams(window.location.search).get(
+      "categoria",
+    );
+
+    if (category) {
+      const categoryProducts = productsToRender.filter((product) =>
+        (product.sections || []).includes(category),
+      );
+
+      categoryProducts.forEach((product) => {
+        const card = createProductCard(product);
+        productsContainer.appendChild(card);
+      });
+
+      console.log("Categoria selecionada:", category);
+      console.log("Produtos encontrados:", categoryProducts.length);
+
+      displayedProducts = [...categoryProducts];
+
+      return;
+    }
+
+    if (!newProductsContainer) {
+      productsToRender.forEach((product) => {
+        const card = createProductCard(product);
+        productsContainer.appendChild(card);
+      });
+
+      displayedProducts = [...productsToRender];
+
+      return;
+    }
+
+    const desiredProducts = productsToRender.filter((product) => {
+      const createdAt = new Date(product.created_at);
+      const now = new Date();
+
+      const daysSinceCreation = (now - createdAt) / (1000 * 60 * 60 * 24);
+
+      return (
+        (product.sections || []).includes("mais-desejados") &&
+        daysSinceCreation > 7
+      );
+    });
+
+    desiredProducts.forEach((product) => {
+      const card = createProductCard(product);
+      productsContainer.appendChild(card);
+    });
+
+    console.log(
+      "Quantidade de produtos em Mais desejados:",
+      productsContainer.children.length,
+    );
   }
 
-  productsContainer.innerHTML = "";
+  if (newProductsContainer) {
+    newProductsContainer.innerHTML = "";
+
+    const newProducts = productsToRender.filter((product) => {
+      const createdAt = new Date(product.created_at);
+      const now = new Date();
+
+      const daysSinceCreation = (now - createdAt) / (1000 * 60 * 60 * 24);
+
+      return daysSinceCreation <= 7;
+    });
+
+    newProducts.forEach((product) => {
+      const card = createProductCard(product);
+      newProductsContainer.appendChild(card);
+    });
+
+    console.log(
+      "Quantidade de produtos em Novidades:",
+      newProductsContainer.children.length,
+    );
+  }
 
   if (!productsToRender || productsToRender.length === 0) {
     showEmptyProducts();
-
     return;
   }
 
   hideEmptyProducts();
 
-  productsToRender.forEach((product) => {
-    const card = createProductCard(product);
-
-    productsContainer.appendChild(card);
-  });
-
-  console.log(
-    "Quantidade de cards na loja:",
-    productsContainer.children.length,
-  );
-
   displayedProducts = [...productsToRender];
 }
+
+const newProductsContainer = document.getElementById("new-products-container");
 
 /* =========================================================
     CRIAR CARD
@@ -185,14 +251,6 @@ function createProductCard(product) {
                   ${hasStock ? "Adicionar ao carrinho" : "Sem estoque"}
                 </button>
 
-                <button
-                  type="button"
-                  class="buy-now-button"
-                  data-product-id="${escapeHTML(product.id)}"
-                  ${!hasStock ? "disabled" : ""}
-                > 
-                  Comprar agora
-                </button>
 
               </div>
 
@@ -205,8 +263,6 @@ function createProductCard(product) {
   setupAddToCartButton(article);
   setupBuyNowButton(article);
   setupProductCarousel(article);
-
-  return article;
 
   return article;
 }
@@ -463,6 +519,68 @@ function setProducts(newProducts) {
 
   renderProducts(products);
 }
+
+function setupCategoryActiveLink() {
+  const category = new URLSearchParams(window.location.search).get("categoria");
+
+  const categoryLinks = document.querySelectorAll(
+    '.sidebar-filters .filter-list a[href*="categoria="]',
+  );
+
+  categoryLinks.forEach((link) => {
+    const linkCategory = new URL(link.href).searchParams.get("categoria");
+
+    if (linkCategory === category) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+}
+
+function setupCategoryHeader() {
+  const category = new URLSearchParams(window.location.search).get("categoria");
+
+  const categories = {
+    floral: {
+      title: "Categoria: Floral",
+      description: "Produtos com fragrâncias suaves, marcantes e envolventes.",
+      icon: "fa-spa",
+    },
+    citrico: {
+      title: "Categoria: Cítrico",
+      description: "Produtos com fragrâncias cítricas, frescas e revigorantes.",
+      icon: "fa-lemon",
+    },
+    amadeirado: {
+      title: "Categoria: Amadeirado",
+      description:
+        "Produtos com fragrâncias amadeiradas, intensas e sofisticadas.",
+      icon: "fa-tree",
+    },
+    ervas: {
+      title: "Categoria: Ervas",
+      description: "Produtos com fragrâncias herbais, naturais e refrescantes.",
+      icon: "fa-leaf",
+    },
+  };
+
+  const selectedCategory = categories[category];
+
+  const title = document.getElementById("category-title");
+  const description = document.getElementById("category-description");
+  const icon = document.getElementById("category-icon");
+
+  if (selectedCategory && title && description && icon) {
+    title.textContent = selectedCategory.title;
+    description.textContent = selectedCategory.description;
+    icon.className = `fa-solid ${selectedCategory.icon}`;
+  }
+}
+
+setupCategoryHeader();
+
+setupCategoryActiveLink();
 
 /* =========================================================
     EXPORTAÇÕES GLOBAIS

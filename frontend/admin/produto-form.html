@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/admin.css" />
   </head>
 
-  <body class="admin-page">
+  <body class="admin-page admin-product-form-page">
     <div class="admin-layout">
       <aside class="admin-sidebar">
         <div class="admin-brand">
@@ -143,7 +143,7 @@
                 </div>
 
                 <div class="admin-form-group admin-form-full">
-                  <label for="product-description"> Descrição </label>
+                  <label for="product-description">Descrição</label>
 
                   <textarea
                     id="product-description"
@@ -152,21 +152,38 @@
                     placeholder="Descrição do produto..."
                   ></textarea>
                 </div>
+
                 <div class="admin-form-group admin-form-full">
-                  <label>Seções da loja</label>
+                  <label>Seção de destino</label>
 
                   <label>
                     <input
-                      type="checkbox"
+                      type="radio"
                       name="sections"
                       value="mais-desejados"
+                      required
                     />
                     Mais desejados
                   </label>
 
                   <label>
-                    <input type="checkbox" name="sections" value="novidades" />
-                    Novidades
+                    <input type="radio" name="sections" value="floral" />
+                    Floral
+                  </label>
+
+                  <label>
+                    <input type="radio" name="sections" value="citrico" />
+                    Cítrico
+                  </label>
+
+                  <label>
+                    <input type="radio" name="sections" value="amadeirado" />
+                    Amadeirado
+                  </label>
+
+                  <label>
+                    <input type="radio" name="sections" value="ervas" />
+                    Ervas
                   </label>
                 </div>
               </div>

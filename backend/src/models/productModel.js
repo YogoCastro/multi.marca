@@ -63,16 +63,16 @@ const createProduct = async ({
 const getAllProducts = async () => {
   const [products] = await pool.query(
     `SELECT
-            id,
-            name,
-            description,
-            price,
-            stock,
-            image,
-            created_at
-        FROM products
-        WHERE active = TRUE
-        ORDER BY id DESC`,
+        id,
+        name,
+        description,
+        price,
+        stock,
+        image,
+        created_at
+      FROM products
+      WHERE active = TRUE
+      ORDER BY id DESC`,
   );
 
   for (const product of products) {
@@ -87,6 +87,17 @@ const getAllProducts = async () => {
     );
 
     product.images = images;
+
+    const [sections] = await pool.query(
+      `SELECT store_sections.slug
+        FROM product_sections
+        INNER JOIN store_sections
+          ON product_sections.section_id = store_sections.id
+        WHERE product_sections.product_id = ?`,
+      [product.id],
+    );
+
+    product.sections = sections.map((section) => section.slug);
   }
 
   return products;
