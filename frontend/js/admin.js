@@ -191,6 +191,16 @@ async function setupProductForm() {
 
     const imageInput = document.getElementById("product-image");
 
+    if (imageInput.files.length > 5) {
+      alert("Você pode selecionar no máximo 5 imagens.");
+      return;
+    }
+
+    if (imageInput.files.length > 5) {
+      alert("Você pode selecionar no máximo 5 imagens.");
+      return;
+    }
+
     const formData = new FormData();
 
     formData.append(

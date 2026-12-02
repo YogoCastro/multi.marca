@@ -37,6 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setupRegister();
 
+  setupCepLookup();
+
   const ordersLink = document.getElementById("orders-link");
   const userName = document.getElementById("user-name");
   const loginLink = document.getElementById("login-link");
@@ -69,6 +71,60 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+/* =========================================================
+    CONSULTA AUTOMÁTICA DE CEP - VIACEP
+========================================================= */
+
+function setupCepLookup() {
+  const cepInput = document.getElementById("cep");
+
+  if (!cepInput) {
+    return;
+  }
+
+  cepInput.addEventListener("blur", async () => {
+    const cep = cepInput.value.replace(/\D/g, "");
+
+    if (!cep) {
+      return;
+    }
+
+    if (cep.length !== 8) {
+      showFieldError("cep-error", "Digite um CEP válido.");
+      return;
+    }
+
+    showFieldError("cep-error", "");
+
+    try {
+      const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+
+      if (!response.ok) {
+        throw new Error("Erro ao consultar o CEP.");
+      }
+
+      const data = await response.json();
+
+      if (data.erro) {
+        showFieldError("cep-error", "CEP não encontrado.");
+        return;
+      }
+
+      document.getElementById("state").value = data.uf || "";
+      document.getElementById("city").value = data.localidade || "";
+      document.getElementById("neighborhood").value = data.bairro || "";
+      document.getElementById("street").value = data.logradouro || "";
+    } catch (error) {
+      console.error("Erro ao consultar ViaCEP:", error);
+
+      showFieldError(
+        "cep-error",
+        "Não foi possível consultar o CEP. Tente novamente.",
+      );
+    }
+  });
+}
 
 /* =========================================================
     LOGIN
@@ -236,6 +292,17 @@ async function handleRegister(event) {
 
   const nameInput = document.getElementById("name");
 
+  const surnameInput = document.getElementById("surname");
+  const cpfInput = document.getElementById("cpf");
+  const phoneInput = document.getElementById("phone");
+
+  const cepInput = document.getElementById("cep");
+  const stateInput = document.getElementById("state");
+  const cityInput = document.getElementById("city");
+  const neighborhoodInput = document.getElementById("neighborhood");
+  const streetInput = document.getElementById("street");
+  const numberInput = document.getElementById("number");
+  const complementInput = document.getElementById("complement");
   const emailInput = document.getElementById("email");
 
   const passwordInput = document.getElementById("password");
@@ -244,11 +311,37 @@ async function handleRegister(event) {
 
   const formMessage = document.getElementById("form-message");
 
-  if (!nameInput || !emailInput || !passwordInput || !passwordConfirmInput) {
+  if (
+    !nameInput ||
+    !surnameInput ||
+    !cpfInput ||
+    !phoneInput ||
+    !cepInput ||
+    !stateInput ||
+    !cityInput ||
+    !neighborhoodInput ||
+    !streetInput ||
+    !numberInput ||
+    !emailInput ||
+    !passwordInput ||
+    !passwordConfirmInput
+  ) {
     return;
   }
 
   const name = nameInput.value.trim();
+
+  const surname = surnameInput.value.trim();
+  const cpf = cpfInput.value.trim();
+  const phone = phoneInput.value.trim();
+
+  const cep = cepInput.value.trim();
+  const state = stateInput.value.trim();
+  const city = cityInput.value.trim();
+  const neighborhood = neighborhoodInput.value.trim();
+  const street = streetInput.value.trim();
+  const number = numberInput.value.trim();
+  const complement = complementInput.value.trim();
 
   const email = emailInput.value.trim().toLowerCase();
 
@@ -268,6 +361,95 @@ async function handleRegister(event) {
     valid = false;
   } else if (name.length < 2) {
     showFieldError("name-error", "O nome precisa ter pelo menos 2 caracteres.");
+
+    valid = false;
+  }
+
+  /* -----------------------------------------------------
+        VALIDAR SOBRENOME
+    ----------------------------------------------------- */
+
+  if (!surname) {
+    showFieldError("surname-error", "Digite seu sobrenome.");
+
+    valid = false;
+  } else if (surname.length < 2) {
+    showFieldError(
+      "surname-error",
+      "O sobrenome precisa ter pelo menos 2 caracteres.",
+    );
+
+    valid = false;
+  }
+
+  /* -----------------------------------------------------
+        VALIDAR CPF
+    ----------------------------------------------------- */
+
+  const cpfNumbers = cpf.replace(/\D/g, "");
+
+  if (!cpf) {
+    showFieldError("cpf-error", "Digite seu CPF.");
+
+    valid = false;
+  } else if (!isValidCPF(cpf)) {
+    showFieldError("cpf-error", "Digite um CPF válido.");
+
+    valid = false;
+  }
+
+  /* -----------------------------------------------------
+        VALIDAR TELEFONE
+    ----------------------------------------------------- */
+
+  const phoneNumbers = phone.replace(/\D/g, "");
+
+  if (!phone) {
+    showFieldError("phone-error", "Digite seu telefone.");
+
+    valid = false;
+  } else if (phoneNumbers.length < 10 || phoneNumbers.length > 11) {
+    showFieldError("phone-error", "Digite um telefone válido.");
+
+    valid = false;
+  }
+
+  /* -----------------------------------------------------
+        VALIDAR ENDEREÇO
+    ----------------------------------------------------- */
+
+  if (!cep || cep.replace(/\D/g, "").length !== 8) {
+    showFieldError("cep-error", "Digite um CEP válido.");
+
+    valid = false;
+  }
+
+  if (!state) {
+    showFieldError("state-error", "Informe o estado.");
+
+    valid = false;
+  }
+
+  if (!city) {
+    showFieldError("city-error", "Informe a cidade.");
+
+    valid = false;
+  }
+
+  if (!neighborhood) {
+    showFieldError("neighborhood-error", "Informe o bairro.");
+
+    valid = false;
+  }
+
+  if (!street) {
+    showFieldError("street-error", "Informe a rua.");
+
+    valid = false;
+  }
+
+  if (!number) {
+    showFieldError("number-error", "Informe o número do endereço.");
 
     valid = false;
   }
@@ -339,6 +521,16 @@ async function handleRegister(event) {
 
       body: JSON.stringify({
         name,
+        surname,
+        cpf,
+        phone,
+        cep,
+        state,
+        city,
+        neighborhood,
+        street,
+        number,
+        complement,
         email,
         password,
       }),
@@ -355,19 +547,16 @@ async function handleRegister(event) {
 
       return;
     }
-
-    showFormMessage(
-      formMessage,
-      "Conta criada com sucesso! Redirecionando para o login...",
-      "success",
-    );
   } catch (error) {
     console.error("Erro ao conectar com a API:", error);
+
     showFormMessage(
       formMessage,
       "Não foi possível conectar ao servidor.",
       "error",
     );
+
+    return;
   }
 
   /* -----------------------------------------------------
@@ -395,6 +584,48 @@ async function handleRegister(event) {
   setTimeout(() => {
     window.location.href = "login.html";
   }, 1000);
+}
+
+function isValidCPF(cpf) {
+  const numbers = cpf.replace(/\D/g, "");
+
+  if (numbers.length !== 11) {
+    return false;
+  }
+
+  if (/^(\d)\1{10}$/.test(numbers)) {
+    return false;
+  }
+
+  let sum = 0;
+
+  for (let i = 0; i < 9; i++) {
+    sum += Number(numbers[i]) * (10 - i);
+  }
+
+  let firstDigit = (sum * 10) % 11;
+
+  if (firstDigit === 10) {
+    firstDigit = 0;
+  }
+
+  if (firstDigit !== Number(numbers[9])) {
+    return false;
+  }
+
+  sum = 0;
+
+  for (let i = 0; i < 10; i++) {
+    sum += Number(numbers[i]) * (11 - i);
+  }
+
+  let secondDigit = (sum * 10) % 11;
+
+  if (secondDigit === 10) {
+    secondDigit = 0;
+  }
+
+  return secondDigit === Number(numbers[10]);
 }
 
 /* =========================================================

@@ -2,30 +2,70 @@ const authService = require("../services/authService");
 
 const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const {
+      name,
+      surname,
+      cpf,
+      phone,
+      cep,
+      state,
+      city,
+      neighborhood,
+      street,
+      number,
+      complement,
+      email,
+      password,
+    } = req.body;
 
-    if (!name || !email || !password) {
+    if (
+      !name ||
+      !surname ||
+      !cpf ||
+      !phone ||
+      !cep ||
+      !state ||
+      !city ||
+      !neighborhood ||
+      !street ||
+      !number ||
+      !email ||
+      !password
+    ) {
       return res.status(400).json({
-        message: "Nome, e-mail e senha são obrigatórios!",
+        message: "Preencha todos os campos obrigatórios.",
       });
     }
 
     const user = await authService.registerUser({
       name,
+      surname,
+      cpf,
+      phone,
+      cep,
+      state,
+      city,
+      neighborhood,
+      street,
+      number,
+      complement,
       email,
       password,
     });
 
     res.status(201).json({
-      message: "Usuário cadastro com sucesso!!",
+      message: "Usuário cadastro com sucesso!",
       user,
     });
   } catch (error) {
     console.error(error);
 
-    if (error.message === "E-mail já foi cadastrado") {
+    if (
+      error.message === "E-mail já foi cadastrado" ||
+      error.message === "CPF já cadastrado"
+    ) {
       return res.status(409).json({
-        messagem: error.message,
+        message: error.message,
       });
     }
 
