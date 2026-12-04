@@ -251,11 +251,14 @@ async function setupProductForm() {
         throw new Error(data.message || "Não foi possível salvar o produto.");
       }
 
-      alert(
+      sessionStorage.setItem(
+        "admin-toast",
         isEditing
           ? "Produto atualizado com sucesso!"
           : "Produto cadastrado com sucesso!",
       );
+
+      window.location.href = "produtos.html";
 
       window.location.href = "produtos.html";
     } catch (error) {
@@ -266,7 +269,18 @@ async function setupProductForm() {
 }
 
 // Inicializar o formulário quando a página carregar.
-document.addEventListener("DOMContentLoaded", setupProductForm);
+// Inicializar funcionalidades do painel.
+document.addEventListener("DOMContentLoaded", () => {
+  setupProductForm();
+
+  const savedToast = sessionStorage.getItem("admin-toast");
+
+  if (savedToast) {
+    sessionStorage.removeItem("admin-toast");
+
+    showToast(savedToast);
+  }
+});
 
 // ========================================
 // EXCLUIR PRODUTO
@@ -302,7 +316,7 @@ async function deleteAdminProduct(productId) {
       throw new Error(data.message || "Não foi possível excluir o produto.");
     }
 
-    alert("Produto excluído com sucesso!");
+    showToast("Produto excluído com sucesso!");
 
     loadAdminProducts();
   } catch (error) {
@@ -662,4 +676,41 @@ async function loadAdminStock() {
   } catch (error) {
     console.error("Erro ao conectar com a API:", error);
   }
+}
+
+// ========================================
+// TOAST - NOTIFICAÇÕES ADMIN
+// ========================================
+
+function showToast(message, description = "Operação realizada com sucesso!") {
+  const container = document.getElementById("toast-container");
+
+  if (!container) {
+    console.warn("Container de notificações não encontrado.");
+    return;
+  }
+
+  const toast = document.createElement("div");
+  toast.className = "toast";
+
+  toast.innerHTML = `
+    <div class="toast-icon">
+      <i class="fa-solid fa-check"></i>
+    </div>
+
+    <div>
+      <div class="toast-message">${message}</div>
+      <span class="toast-description">${description}</span>
+    </div>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.animation = "toast-exit 0.3s ease forwards";
+
+    setTimeout(() => {
+      toast.remove();
+    }, 300);
+  }, 3500);
 }

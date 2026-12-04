@@ -1,3 +1,4 @@
+@import url("./components/header.css");
 * {
   margin: 0;
   padding: 0;
@@ -57,7 +58,6 @@ img {
   --transition: 0.2s ease;
 }
 
-
 .header {
   position: sticky;
   top: 0;
@@ -66,14 +66,6 @@ img {
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(10px);
-}
-
-.header-container {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
 }
 
 .header-brand {
@@ -579,15 +571,6 @@ img {
   box-sizing: border-box;
 }
 
-.header-container {
-  max-width: 1300px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
 /* 1. Logótipo */
 .header-logo {
   display: flex;
@@ -618,12 +601,6 @@ img {
   display: block;
 }
 
-/* 2. Navegação Central */
-.header-nav {
-  display: flex;
-  gap: 28px;
-}
-
 .nav-link {
   text-decoration: none;
   color: #57534e;
@@ -645,7 +622,7 @@ img {
 }
 
 .nav-link.active::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -4px;
   left: 0;
@@ -981,7 +958,9 @@ a {
     text-align: center;
   }
 
-  .footer-logo, .social-icons, .newsletter-form {
+  .footer-logo,
+  .social-icons,
+  .newsletter-form {
     justify-content: center;
     margin: 0 auto;
   }

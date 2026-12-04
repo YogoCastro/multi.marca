@@ -23,8 +23,20 @@
             <span>essências • ambientes • experiências</span>
           </div>
         </a>
+
+        <!-- Botão do menu mobile -->
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="header-nav"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
         <!-- 2. Navegação Central -->
-        <nav class="header-nav">
+        <nav class="header-nav" id="header-nav">
           <a href="./index.html" class="nav-link">Início</a>
           <a href="./produtos.html" class="nav-link active">Produtos</a>
           <a href="./about.html" class="nav-link">Sobre</a>
@@ -51,7 +63,7 @@
           </a>
           <!-- Ícone do Carrinho com o Número (Badge) -->
           <a
-            href="#"
+            href="./carrinho.html"
             class="action-icon cart-icon-wrapper"
             aria-label="Carrinho de compras"
           >
@@ -388,5 +400,6 @@
     <script src="js/auth.js"></script>
     <script src="js/carrinho.js"></script>
     <script src="js/produtos.js"></script>
+    <script src="js/home.js"></script>
   </body>
 </html>

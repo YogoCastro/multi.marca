@@ -33,6 +33,7 @@ const getCartByUserId = async (userId) => {
             cart_items.product_id,
             products.name,
             products.price,
+            products.image,
             cart_items.quantity,
             (products.price * cart_items.quantity) AS subtotal
         FROM cart_items

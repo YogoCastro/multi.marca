@@ -24,8 +24,20 @@
           </div>
         </a>
 
+        <!-- Botão do menu mobile -->
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="header-nav"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
         <!-- 2. Navegação Central -->
-        <nav class="header-nav">
+        <nav class="header-nav" id="header-nav">
           <a href="./index.html" class="nav-link active">Início</a>
           <a href="./produtos.html" class="nav-link">Produtos</a>
           <!-- Active cria a linha embaixo -->
@@ -43,8 +55,9 @@
 
           <!-- Ícone de Perfil/Conta -->
           <a
-            href="./cadastro.html"
+            href="./login.html"
             class="action-icon"
+            id="account-link"
             aria-label="Minha conta"
           >
             <i class="fa-regular fa-user"></i>
@@ -155,7 +168,6 @@
           >
             <div class="card-image">
               <img src="assets/floral.jpeg" alt="Categoria Floral" />
-              alt="Categoria Floral" />
             </div>
             <div class="card-content">
               <h3>Floral</h3>

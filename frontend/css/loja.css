@@ -178,6 +178,26 @@
   }
 }
 
+/* Responsividade do banner principal */
+@media (max-width: 768px) {
+  .hero-carousel {
+    height: 420px;
+  }
+
+  .hero-slide {
+    padding: 0 24px;
+  }
+
+  .hero-text-side h1 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+  }
+
+  .hero-floating-text {
+    display: none;
+  }
+}
+
 /* Container da Seção */
 .categories-section {
   max-width: 1200px;
@@ -740,7 +760,7 @@
 .product-image-container {
   position: relative;
   width: 100%;
-  height: 220px;
+  height: 180px;
   border-radius: 12px;
   overflow: hidden;
   background-color: #f7f3ef;

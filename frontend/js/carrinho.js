@@ -146,10 +146,15 @@ async function loadCartFromAPI() {
     }
 
     console.log("Carrinho recebido da API:", data);
+    console.log(
+      "Dados completos do primeiro produto:",
+      JSON.stringify(data.items[0], null, 2),
+    );
 
     cart = data.items.map((item) => ({
       id: item.product_id,
       name: item.name,
+      image: item.image,
       price: Number(item.price),
       quantity: Number(item.quantity),
       subtotal: Number(item.subtotal),
@@ -192,32 +197,51 @@ function saveCart() {
  *     description: "Descrição"
  * });
  */
+
 async function addToCart(product) {
-  if (!product || product.id === undefined) {
-    console.error("Produto inválido.", product);
+  if (!product || !product.id) {
+    console.error("Produto inválido.");
+    return;
+  }
+
+  const session =
+    JSON.parse(localStorage.getItem("multicheiros_session")) ||
+    JSON.parse(sessionStorage.getItem("multicheiros_session"));
+
+  // Visitante sem login: salva o produto no carrinho local.
+  if (!session || !session.token) {
+    const existingProduct = cart.find(
+      (item) => Number(item.id) === Number(product.id),
+    );
+
+    if (existingProduct) {
+      existingProduct.quantity += 1;
+    } else {
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: Number(product.price),
+        image: product.image || "",
+        description: product.description || "",
+        quantity: 1,
+      });
+    }
+
+    saveCart();
+    renderCart();
+    showToast("Produto adicionado ao carrinho!");
 
     return;
   }
 
+  // Usuário autenticado: mantém a integração com a API.
   try {
-    const session =
-      JSON.parse(localStorage.getItem("multicheiros_session")) ||
-      JSON.parse(sessionStorage.getItem("multicheiros_session"));
-
-    if (!session || !session.token) {
-      alert("Faça login para adicionar produtos ao carrinho.");
-
-      return;
-    }
-
     const response = await fetch(`${API_URL}/cart`, {
       method: "POST",
-
       headers: {
-        Authorization: `Bearer ${session.token}`,
         "Content-Type": "application/json",
+        Authorization: `Bearer ${session.token}`,
       },
-
       body: JSON.stringify({
         productId: product.id,
         quantity: 1,
@@ -227,22 +251,14 @@ async function addToCart(product) {
     const data = await response.json();
 
     if (!response.ok) {
-      console.error("Erro ao adicionar produto:", data.message);
-
-      alert(data.message || "Não foi possível adicionar o produto.");
-
-      return;
+      throw new Error(data.message || "Erro ao adicionar produto.");
     }
 
-    console.log("Produto adicionado ao carrinho:", data);
-
     await loadCartFromAPI();
-
-    showToast("Produto adicionado ao carrinho!", "success");
+    showToast("Produto adicionado ao carrinho!");
   } catch (error) {
-    console.error("Erro ao conectar com a API:", error);
-
-    alert("Não foi possível conectar ao servidor.");
+    console.error("Erro ao adicionar ao carrinho:", error);
+    alert(error.message);
   }
 }
 
@@ -458,10 +474,14 @@ function createCartItem(product) {
 
   const subtotal = product.price * product.quantity;
 
+  const imageUrl = product.image
+    ? `http://localhost:4000${product.image}`
+    : null;
+
   const imageHTML = product.image
     ? `
             <img
-                src="${escapeHTML(product.image)}"
+                src="${escapeHTML(imageUrl)}"
                 alt="${escapeHTML(product.name)}"
             >
         `

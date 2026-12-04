@@ -39,13 +39,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setupCepLookup();
 
+  const accountLink = document.getElementById("account-link");
+  const session = getCurrentSession();
+
+  if (accountLink) {
+    accountLink.href = session ? "./minha-conta.html" : "./login.html";
+  }
+
   const ordersLink = document.getElementById("orders-link");
   const userName = document.getElementById("user-name");
   const loginLink = document.getElementById("login-link");
   const registerLink = document.getElementById("register-link");
   const logoutButton = document.getElementById("logout-button");
-
-  const session = getCurrentSession();
 
   if (session) {
     if (loginLink) {

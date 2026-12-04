@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Minha conta | Multicheiros</title>
+
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/minha-conta.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+      <div class="header-container">
+        <a href="./index.html" class="header-logo">
+          <i class="fa-solid fa-spa logo-icon"></i>
+
+          <div class="logo-text">
+            <h1>MULTICHEIROS</h1>
+            <span>essências • ambientes • experiências</span>
+          </div>
+        </a>
+
+        <nav class="header-nav">
+          <a href="./index.html" class="nav-link">Início</a>
+          <a href="./produtos.html" class="nav-link">Produtos</a>
+          <a href="./about.html" class="nav-link">Sobre</a>
+          <a href="./contatos.html" class="nav-link">Contato</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="./minha-conta.html"
+            class="action-icon"
+            id="account-link"
+            aria-label="Minha conta"
+          >
+            <i class="fa-regular fa-user"></i>
+          </a>
+
+          <a
+            href="./carrinho.html"
+            class="action-icon cart-icon-wrapper"
+            aria-label="Carrinho de compras"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="account-page">
+      <!-- APRESENTAÇÃO -->
+      <section class="account-welcome">
+        <div>
+          <span class="account-eyebrow">ÁREA DO CLIENTE</span>
+          <h1>Minha conta</h1>
+          <p>
+            Acompanhe suas informações, gerencie seus dados e consulte suas
+            compras.
+          </p>
+        </div>
+
+        <div class="account-welcome-icon">
+          <i class="fa-regular fa-user"></i>
+        </div>
+      </section>
+
+      <div class="account-layout">
+        <!-- MENU LATERAL -->
+        <aside class="account-sidebar">
+          <div class="account-user-summary">
+            <div class="account-avatar">
+              <i class="fa-regular fa-user"></i>
+            </div>
+
+            <div>
+              <strong id="user-name">Minha conta</strong>
+              <span>Cliente Multicheiros</span>
+            </div>
+          </div>
+
+          <nav class="account-menu" aria-label="Menu da conta">
+            <a href="#overview" class="account-menu-link active">
+              <i class="fa-solid fa-border-all"></i>
+              Visão geral
+            </a>
+
+            <a href="#personal-data" class="account-menu-link">
+              <i class="fa-regular fa-id-card"></i>
+              Meus dados
+            </a>
+
+            <a href="#address" class="account-menu-link">
+              <i class="fa-solid fa-location-dot"></i>
+              Meu endereço
+            </a>
+
+            <a href="#orders" class="account-menu-link">
+              <i class="fa-solid fa-box"></i>
+              Meus pedidos
+            </a>
+
+            <a href="#security" class="account-menu-link">
+              <i class="fa-solid fa-lock"></i>
+              Segurança
+            </a>
+
+            <div class="account-menu-divider"></div>
+
+            <button
+              type="button"
+              class="account-logout-button"
+              id="logout-button"
+            >
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              Sair da conta
+            </button>
+          </nav>
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <div class="account-content">
+          <!-- VISÃO GERAL -->
+          <section class="account-section" id="overview">
+            <div class="account-section-heading">
+              <div>
+                <span class="account-section-label">SEU ESPAÇO</span>
+                <h2>Bem-vindo à sua conta!</h2>
+                <p>Gerencie sua experiência na Multicheiros.</p>
+              </div>
+            </div>
+
+            <div class="account-summary-grid">
+              <a href="#personal-data" class="account-summary-card">
+                <div class="summary-card-icon">
+                  <i class="fa-regular fa-user"></i>
+                </div>
+
+                <div>
+                  <strong>Meus dados</strong>
+                  <p>Consulte e atualize suas informações pessoais.</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right summary-arrow"></i>
+              </a>
+
+              <a href="#address" class="account-summary-card">
+                <div class="summary-card-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+
+                <div>
+                  <strong>Meu endereço</strong>
+                  <p>Gerencie seu endereço de entrega.</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right summary-arrow"></i>
+              </a>
+
+              <a href="#orders" class="account-summary-card">
+                <div class="summary-card-icon">
+                  <i class="fa-solid fa-box"></i>
+                </div>
+
+                <div>
+                  <strong>Meus pedidos</strong>
+                  <p>Acompanhe suas compras e entregas.</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right summary-arrow"></i>
+              </a>
+
+              <a href="#security" class="account-summary-card">
+                <div class="summary-card-icon">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                  <strong>Segurança</strong>
+                  <p>Cuide do acesso à sua conta.</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-right summary-arrow"></i>
+              </a>
+            </div>
+          </section>
+
+          <!-- DADOS PESSOAIS -->
+          <section class="account-section" id="personal-data">
+            <div class="account-section-heading">
+              <div>
+                <span class="account-section-label">INFORMAÇÕES PESSOAIS</span>
+                <h2>Meus dados</h2>
+                <p>Confira suas informações cadastradas.</p>
+              </div>
+
+              <button
+                type="button"
+                class="account-edit-button"
+                id="edit-personal-data"
+              >
+                <i class="fa-regular fa-pen-to-square"></i>
+                Editar dados
+              </button>
+            </div>
+
+            <div class="account-details-card">
+              <div class="account-fields-grid">
+                <div class="account-field">
+                  <span>Nome</span>
+                  <strong id="profile-name">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>Sobrenome</span>
+                  <strong id="profile-surname">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>CPF</span>
+                  <strong id="profile-cpf">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>Telefone / WhatsApp</span>
+                  <strong id="profile-phone">Carregando...</strong>
+                </div>
+
+                <div class="account-field account-field-full">
+                  <span>E-mail</span>
+                  <strong id="profile-email">Carregando...</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ENDEREÇO -->
+          <section class="account-section" id="address">
+            <div class="account-section-heading">
+              <div>
+                <span class="account-section-label">ENTREGA</span>
+                <h2>Meu endereço</h2>
+                <p>Endereço utilizado para receber seus pedidos.</p>
+              </div>
+
+              <button
+                type="button"
+                class="account-edit-button"
+                id="edit-address"
+              >
+                <i class="fa-regular fa-pen-to-square"></i>
+                Editar endereço
+              </button>
+            </div>
+
+            <div class="account-details-card">
+              <div class="account-fields-grid">
+                <div class="account-field">
+                  <span>CEP</span>
+                  <strong id="profile-cep">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>Estado (UF)</span>
+                  <strong id="profile-state">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>Cidade</span>
+                  <strong id="profile-city">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>Bairro</span>
+                  <strong id="profile-neighborhood">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>Rua</span>
+                  <strong id="profile-street">Carregando...</strong>
+                </div>
+
+                <div class="account-field">
+                  <span>Número</span>
+                  <strong id="profile-number">Carregando...</strong>
+                </div>
+
+                <div class="account-field account-field-full">
+                  <span>Complemento</span>
+                  <strong id="profile-complement">Carregando...</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PEDIDOS -->
+          <section class="account-section" id="orders">
+            <div class="account-section-heading">
+              <div>
+                <span class="account-section-label">HISTÓRICO DE COMPRAS</span>
+                <h2>Meus pedidos</h2>
+                <p>Acompanhe o andamento das suas compras.</p>
+              </div>
+
+              <a href="./produtos.html" class="account-secondary-link">
+                Continuar comprando
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <div class="account-details-card">
+              <div class="orders-empty-state" id="orders-empty">
+                <div class="orders-empty-icon">
+                  <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <h3>Suas compras aparecerão aqui</h3>
+
+                <p>
+                  Quando você realizar seu primeiro pedido, poderá acompanhar os
+                  detalhes e o status da entrega nesta área.
+                </p>
+
+                <a href="./produtos.html" class="account-primary-button">
+                  Explorar produtos
+                </a>
+              </div>
+
+              <!-- A lista será preenchida pela API futuramente. -->
+              <div class="orders-list" id="orders-list" hidden></div>
+            </div>
+          </section>
+
+          <!-- SEGURANÇA -->
+          <section class="account-section" id="security">
+            <div class="account-section-heading">
+              <div>
+                <span class="account-section-label">PROTEÇÃO DA CONTA</span>
+                <h2>Segurança</h2>
+                <p>Gerencie suas informações de acesso.</p>
+              </div>
+            </div>
+
+            <div class="account-details-card security-card">
+              <div class="security-information">
+                <div class="security-icon">
+                  <i class="fa-solid fa-lock"></i>
+                </div>
+
+                <div>
+                  <strong>Senha da conta</strong>
+                  <p>
+                    Mantenha sua senha protegida e altere-a sempre que
+                    necessário.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="account-edit-button"
+                id="change-password-button"
+              >
+                Alterar senha
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-col brand-col">
+          <div class="footer-logo">
+            <i class="fa-solid fa-spa"></i>
+
+            <div class="brand-text">
+              <h3>MULTICHEIROS</h3>
+              <span>essências • ambientes • experiências</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Loja</h4>
+          <ul>
+            <li><a href="./index.html">Início</a></li>
+            <li><a href="./produtos.html">Produtos</a></li>
+            <li><a href="./carrinho.html">Carrinho</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Conta</h4>
+          <ul>
+            <li><a href="./minha-conta.html">Minha conta</a></li>
+            <li><a href="#orders">Meus pedidos</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col newsletter-col">
+          <h4>Newsletter</h4>
+          <p>Receba novidades e ofertas exclusivas.</p>
+
+          <form class="newsletter-form">
+            <input type="email" placeholder="Seu e-mail" required />
+
+            <button type="submit" aria-label="Enviar e-mail">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+        <div class="footer-col social-col">
+          <h4>Siga-nos</h4>
+
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#" aria-label="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Multicheiros. Todos os direitos reservados.</p>
+
+        <div class="footer-bottom-right">
+          <span>Ambientes melhores. Momentos únicos.</span>
+          <i class="fa-solid fa-leaf"></i>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
