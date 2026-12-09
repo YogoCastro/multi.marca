@@ -5,15 +5,16 @@ const createProduct = async ({
   description,
   price,
   stock,
+  volume,
   image,
   images,
   sections,
 }) => {
   const [result] = await pool.query(
     `INSERT INTO products
-      (name, description, price, stock, image)
-      VALUES (?, ?, ?, ?, ?)`,
-    [name, description, price, stock, image],
+      (name, description, price, stock, volume, image)
+      VALUES (?, ?, ?, ?, ?, ?)`,
+    [name, description, price, stock, volume, image],
   );
 
   const productId = result.insertId;
@@ -55,6 +56,7 @@ const createProduct = async ({
     description,
     price,
     stock,
+    volume,
     image,
     images,
   };
@@ -68,6 +70,7 @@ const getAllProducts = async () => {
         description,
         price,
         stock,
+        volume,
         image,
         created_at
       FROM products
@@ -111,6 +114,7 @@ const getProductById = async (id) => {
         description,
         price,
         stock,
+        volume,
         image,
         created_at
      FROM products
@@ -138,7 +142,7 @@ const getProductById = async (id) => {
 
 const updateProduct = async (
   id,
-  { name, description, price, stock, image, sections },
+  { name, description, price, stock, volume, image, sections },
 ) => {
   let query;
   let values;
@@ -150,19 +154,21 @@ const updateProduct = async (
             description = ?,
             price = ?,
             stock = ?,
+            volume = ?,
             image =?
         WHERE id = ?`;
 
-    values = [name, description, price, stock, image, id];
+    values = [name, description, price, stock, volume, image, id];
   } else {
     query = `UPDATE products
         SET
             name = ?,
             description =?,
             price = ?,
-            stock = ?
+            stock = ?,
+            volume = ?
         WHERE id = ?`;
-    values = [name, description, price, stock, id];
+    values = [name, description, price, stock, volume, id];
   }
 
   const [result] = await pool.query(query, values);

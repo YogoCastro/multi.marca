@@ -48,10 +48,43 @@ document.addEventListener("DOMContentLoaded", () => {
   loadProducts();
   setupProductSearch();
   setupPriceFilters();
+  setupClearFilters();
+  setupProductSorting();
 });
 /* =========================================================
     RENDERIZAR PRODUTOS
 ========================================================= */
+
+/* =========================================================
+    LIMPAR FILTROS
+========================================================= */
+
+function setupClearFilters() {
+  const clearButton = document.querySelector(".clear-filters-btn");
+
+  if (!clearButton) {
+    return;
+  }
+
+  clearButton.addEventListener("click", () => {
+    // Desmarcar filtros de preço
+    document.querySelectorAll('input[name="preco"]').forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+
+    // Limpar pesquisa
+    if (productSearch) {
+      productSearch.value = "";
+    }
+
+    // Restaurar estado dos filtros
+    activePriceFilters = [];
+    activeSearchTerm = "";
+
+    // Atualizar produtos
+    applyProductFilters();
+  });
+}
 
 function renderProducts(productsToRender) {
   if (productsContainer) {
@@ -227,14 +260,17 @@ function createProductCard(product) {
 
         <div class="product-info">
 
-            <h3 class="product-name">
-                ${escapeHTML(product.name)}
-            </h3>
+              <h3 class="product-name">
+                  ${escapeHTML(product.name)}
+              </h3>
 
+              <p class="product-volume">
+                  ${escapeHTML(product.volume || "")}
+              </p>
 
-            <p class="product-description">
-                ${escapeHTML(product.description || "")}
-            </p>
+              <p class="product-description">
+                  ${escapeHTML(product.description || "")}
+              </p>
 
 
             <div class="product-footer">
@@ -488,6 +524,20 @@ function setupPriceFilters() {
   });
 }
 
+/* =========================================================
+    ORDENAÇÃO
+========================================================= */
+
+function setupProductSorting() {
+  const sortSelect = document.getElementById("sort-select");
+
+  if (!sortSelect) {
+    return;
+  }
+
+  sortSelect.addEventListener("change", applyProductFilters);
+}
+
 function applyProductFilters() {
   let filteredProducts = [...products];
 
@@ -499,6 +549,14 @@ function applyProductFilters() {
     );
   }
 
+  // FILTRO DE PESQUISA
+  if (activeSearchTerm) {
+    filteredProducts = filteredProducts.filter((product) =>
+      product.name.toLowerCase().includes(activeSearchTerm),
+    );
+  }
+
+  // FILTRO DE PREÇO
   if (activePriceFilters.length > 0) {
     filteredProducts = filteredProducts.filter((product) => {
       const price = Number(product.price);
@@ -506,9 +564,31 @@ function applyProductFilters() {
       return activePriceFilters.some((range) => {
         const [min, max] = range.split("-").map(Number);
 
-        return price >= min && price <= max;
+        if (min === 0) {
+          return price <= max;
+        }
+
+        return price > min && price <= max;
       });
     });
+  }
+
+  // ORDENAÇÃO DOS PRODUTOS
+  const sortSelect = document.getElementById("sort-select");
+  const sortOption = sortSelect ? sortSelect.value : "";
+
+  if (sortOption === "menor-preco") {
+    filteredProducts.sort((a, b) => Number(a.price) - Number(b.price));
+  }
+
+  if (sortOption === "maior-preco") {
+    filteredProducts.sort((a, b) => Number(b.price) - Number(a.price));
+  }
+
+  if (sortOption === "lancamentos" || sortOption === "novo") {
+    filteredProducts.sort(
+      (a, b) => new Date(b.created_at) - new Date(a.created_at),
+    );
   }
 
   renderProductCards(filteredProducts);

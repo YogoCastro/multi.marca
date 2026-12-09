@@ -955,6 +955,7 @@ a {
 @media (max-width: 576px) {
   .footer-container {
     grid-template-columns: 1fr;
+    gap: 22px;
     text-align: center;
   }
 

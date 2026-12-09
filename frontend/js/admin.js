@@ -163,6 +163,8 @@ async function setupProductForm() {
 
       document.getElementById("product-stock").value = product.stock ?? "";
 
+      document.getElementById("product-volume").value = product.volume || "";
+
       document.getElementById("product-description").value =
         product.description || "";
 
@@ -211,6 +213,8 @@ async function setupProductForm() {
     formData.append("price", document.getElementById("product-price").value);
 
     formData.append("stock", document.getElementById("product-stock").value);
+
+    formData.append("volume", document.getElementById("product-volume").value);
 
     formData.append(
       "description",

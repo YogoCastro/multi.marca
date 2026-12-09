@@ -625,10 +625,24 @@
 
 .product-info {
   flex: 1;
+  height: 100%;
   padding: 10px 12px 11px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+}
+
+.product-volume {
+  min-height: 15px;
+  margin: 0 0 5px;
+}
+
+.product-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
 }
 
 .product-spec {
@@ -668,11 +682,17 @@
 }
 
 .product-description {
-  min-height: 32px;
+  height: 45px;
   margin: 0 0 9px;
   color: #756b61;
   font-size: 10px;
   line-height: 1.5;
+  overflow: hidden;
+
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
 }
 
 .product-price {
@@ -869,11 +889,12 @@
   }
 
   .header-nav {
-    order: 3;
-    width: 100%;
-    height: 35px;
-    justify-content: center;
-    gap: 22px;
+    order: initial;
+    width: auto;
+    height: auto;
+    justify-content: initial;
+    gap: initial;
+    overflow: visible;
   }
 
   .nav-link.active::after {
@@ -1018,16 +1039,7 @@
   }
 
   .search-box {
-    width: 35px;
-    height: 35px;
-    justify-content: center;
-    padding: 0;
-    background: transparent;
-    border: 0;
-  }
-
-  .search-box input {
-    display: none;
+    width: min(38vw, 190px);
   }
 
   .action-icon {
@@ -1114,8 +1126,10 @@
   }
 
   .product-description {
-    min-height: 45px;
+    height: 41px;
     font-size: 9px;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
   }
 
   .product-rating .stars {

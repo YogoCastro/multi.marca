@@ -195,6 +195,7 @@
           </section>
 
           <!-- DADOS PESSOAIS -->
+
           <section class="account-section" id="personal-data">
             <div class="account-section-heading">
               <div>
@@ -213,7 +214,8 @@
               </button>
             </div>
 
-            <div class="account-details-card">
+            <!-- Visualização dos dados -->
+            <div class="account-details-card" id="personal-data-view">
               <div class="account-fields-grid">
                 <div class="account-field">
                   <span>Nome</span>
@@ -241,9 +243,54 @@
                 </div>
               </div>
             </div>
+
+            <!-- Formulário de edição -->
+            <form id="personal-data-form" class="account-details-card" hidden>
+              <div class="account-fields-grid">
+                <div class="account-field">
+                  <label for="edit-name">Nome</label>
+                  <input type="text" id="edit-name" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-surname">Sobrenome</label>
+                  <input type="text" id="edit-surname" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-cpf">CPF</label>
+                  <input type="text" id="edit-cpf" maxlength="14" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-phone">Telefone / WhatsApp</label>
+                  <input type="tel" id="edit-phone" required />
+                </div>
+
+                <div class="account-field account-field-full">
+                  <label for="edit-email">E-mail</label>
+                  <input type="email" id="edit-email" required />
+                </div>
+              </div>
+
+              <div class="account-form-actions">
+                <button type="submit" class="account-save-button">
+                  Salvar alterações
+                </button>
+
+                <button
+                  type="button"
+                  class="account-cancel-button"
+                  id="cancel-personal-edit"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </form>
           </section>
 
           <!-- ENDEREÇO -->
+
           <section class="account-section" id="address">
             <div class="account-section-heading">
               <div>
@@ -262,7 +309,8 @@
               </button>
             </div>
 
-            <div class="account-details-card">
+            <!-- Visualização do endereço -->
+            <div class="account-details-card" id="address-view">
               <div class="account-fields-grid">
                 <div class="account-field">
                   <span>CEP</span>
@@ -300,6 +348,60 @@
                 </div>
               </div>
             </div>
+
+            <!-- Formulário de edição -->
+            <form id="address-form" class="account-details-card" hidden>
+              <div class="account-fields-grid">
+                <div class="account-field">
+                  <label for="edit-cep">CEP</label>
+                  <input type="text" id="edit-cep" maxlength="9" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-state">Estado (UF)</label>
+                  <input type="text" id="edit-state" maxlength="2" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-city">Cidade</label>
+                  <input type="text" id="edit-city" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-neighborhood">Bairro</label>
+                  <input type="text" id="edit-neighborhood" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-street">Rua</label>
+                  <input type="text" id="edit-street" required />
+                </div>
+
+                <div class="account-field">
+                  <label for="edit-number">Número</label>
+                  <input type="text" id="edit-number" required />
+                </div>
+
+                <div class="account-field account-field-full">
+                  <label for="edit-complement">Complemento</label>
+                  <input type="text" id="edit-complement" />
+                </div>
+              </div>
+
+              <div class="account-form-actions">
+                <button type="submit" class="account-save-button">
+                  Salvar endereço
+                </button>
+
+                <button
+                  type="button"
+                  class="account-cancel-button"
+                  id="cancel-address-edit"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </form>
           </section>
 
           <!-- PEDIDOS -->
@@ -372,6 +474,43 @@
               >
                 Alterar senha
               </button>
+
+              <form
+                id="change-password-form"
+                class="account-details-card"
+                hidden
+              >
+                <div class="account-fields-grid">
+                  <div class="account-field account-field-full">
+                    <label for="current-password">Senha atual</label>
+                    <input type="password" id="current-password" required />
+                  </div>
+
+                  <div class="account-field account-field-full">
+                    <label for="new-password">Nova senha</label>
+                    <input type="password" id="new-password" required />
+                  </div>
+
+                  <div class="account-field account-field-full">
+                    <label for="confirm-password">Confirmar nova senha</label>
+                    <input type="password" id="confirm-password" required />
+                  </div>
+                </div>
+
+                <div class="account-form-actions">
+                  <button type="submit" class="account-save-button">
+                    Salvar nova senha
+                  </button>
+
+                  <button
+                    type="button"
+                    class="account-cancel-button"
+                    id="cancel-password-edit"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </form>
             </div>
           </section>
         </div>
@@ -455,5 +594,6 @@
 
     <script src="js/api.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/minha-conta.js"></script>
   </body>
 </html>

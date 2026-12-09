@@ -2,7 +2,7 @@ const productService = require("../services/productService");
 
 const createProduct = async (req, res) => {
   try {
-    const { name, description, price, stock, sections } = req.body;
+    const { name, description, price, stock, volume, sections } = req.body;
 
     const productSections = sections ? [].concat(sections) : [];
 
@@ -27,6 +27,7 @@ const createProduct = async (req, res) => {
       description,
       price,
       stock,
+      volume,
       image,
       images,
       sections: productSections,
@@ -89,7 +90,7 @@ const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const { name, description, price, stock, sections } = req.body;
+    const { name, description, price, stock, volume, sections } = req.body;
 
     const productSections = sections ? [].concat(sections) : [];
 
@@ -109,6 +110,7 @@ const updateProduct = async (req, res) => {
       description,
       price,
       stock,
+      volume,
       image,
       sections: productSections,
     });
