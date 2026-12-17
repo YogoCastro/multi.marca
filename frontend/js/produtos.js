@@ -16,6 +16,8 @@ async function loadProducts() {
 
     const data = await response.json();
 
+    console.log("Resposta da API:", data);
+
     if (!response.ok) {
       console.error("Erro ao buscar produtos:", data.message);
 
@@ -34,6 +36,10 @@ async function loadProducts() {
 
 let displayedProducts = [...products];
 
+let activePriceFilters = [];
+
+let activeSearchTerm = "";
+
 /* =========================================================
     INICIALIZAÇÃO
 ========================================================= */
@@ -41,35 +47,139 @@ let displayedProducts = [...products];
 document.addEventListener("DOMContentLoaded", () => {
   loadProducts();
   setupProductSearch();
+  setupPriceFilters();
+  setupClearFilters();
+  setupProductSorting();
 });
-
 /* =========================================================
     RENDERIZAR PRODUTOS
 ========================================================= */
 
-function renderProducts(productsToRender) {
-  if (!productsContainer) {
+/* =========================================================
+    LIMPAR FILTROS
+========================================================= */
+
+function setupClearFilters() {
+  const clearButton = document.querySelector(".clear-filters-btn");
+
+  if (!clearButton) {
     return;
   }
 
-  productsContainer.innerHTML = "";
+  clearButton.addEventListener("click", () => {
+    // Desmarcar filtros de preço
+    document.querySelectorAll('input[name="preco"]').forEach((checkbox) => {
+      checkbox.checked = false;
+    });
+
+    // Limpar pesquisa
+    if (productSearch) {
+      productSearch.value = "";
+    }
+
+    // Restaurar estado dos filtros
+    activePriceFilters = [];
+    activeSearchTerm = "";
+
+    // Atualizar produtos
+    applyProductFilters();
+  });
+}
+
+function renderProducts(productsToRender) {
+  if (productsContainer) {
+    productsContainer.innerHTML = "";
+
+    const category = new URLSearchParams(window.location.search).get(
+      "categoria",
+    );
+
+    if (category) {
+      const categoryProducts = productsToRender.filter((product) =>
+        (product.sections || []).includes(category),
+      );
+
+      categoryProducts.forEach((product) => {
+        const card = createProductCard(product);
+        productsContainer.appendChild(card);
+      });
+
+      console.log("Categoria selecionada:", category);
+      console.log("Produtos encontrados:", categoryProducts.length);
+
+      displayedProducts = [...categoryProducts];
+
+      return;
+    }
+
+    if (!newProductsContainer) {
+      productsToRender.forEach((product) => {
+        const card = createProductCard(product);
+        productsContainer.appendChild(card);
+      });
+
+      displayedProducts = [...productsToRender];
+
+      return;
+    }
+
+    const desiredProducts = productsToRender.filter((product) => {
+      const createdAt = new Date(product.created_at);
+      const now = new Date();
+
+      const daysSinceCreation = (now - createdAt) / (1000 * 60 * 60 * 24);
+
+      return (
+        (product.sections || []).includes("mais-desejados") &&
+        daysSinceCreation > 7
+      );
+    });
+
+    desiredProducts.forEach((product) => {
+      const card = createProductCard(product);
+      productsContainer.appendChild(card);
+    });
+
+    console.log(
+      "Quantidade de produtos em Mais desejados:",
+      productsContainer.children.length,
+    );
+  }
+
+  if (newProductsContainer) {
+    newProductsContainer.innerHTML = "";
+
+    const newProducts = productsToRender.filter((product) => {
+      const createdAt = new Date(product.created_at);
+      const now = new Date();
+
+      const daysSinceCreation = (now - createdAt) / (1000 * 60 * 60 * 24);
+
+      return daysSinceCreation <= 7;
+    });
+
+    newProducts.forEach((product) => {
+      const card = createProductCard(product);
+      newProductsContainer.appendChild(card);
+    });
+
+    console.log(
+      "Quantidade de produtos em Novidades:",
+      newProductsContainer.children.length,
+    );
+  }
 
   if (!productsToRender || productsToRender.length === 0) {
     showEmptyProducts();
-
     return;
   }
 
   hideEmptyProducts();
 
-  productsToRender.forEach((product) => {
-    const card = createProductCard(product);
-
-    productsContainer.appendChild(card);
-  });
-
   displayedProducts = [...productsToRender];
 }
+
+const newProductsContainer = document.getElementById("new-products-container");
 
 /* =========================================================
     CRIAR CARD
@@ -86,20 +196,58 @@ function createProductCard(product) {
 
   const hasStock = Number(product.stock) > 0;
 
-  const imageHTML = product.image
-    ? `
-            <img
-                src="${escapeHTML(product.image)}"
-                alt="${escapeHTML(product.name)}"
-            >
-        `
-    : `
-            <div class="product-image-placeholder">
-                <span>
-                    Produto
-                </span>
-            </div>
-        `;
+  const productImages =
+    product.images && product.images.length > 0
+      ? product.images
+      : product.image
+        ? [{ image: product.image }]
+        : [];
+
+  const imageHTML =
+    productImages.length > 0
+      ? `
+        <div class="product-image-carousel">
+          <button
+            type="button"
+            class="carousel-button carousel-prev"
+            aria-label="Imagem anterior"
+          >
+            ‹
+          </button>
+
+          <div class="product-image-track">
+            ${productImages
+              .map(
+                (item, index) => `
+                  <img
+                    class="product-carousel-image ${
+                      index === 0 ? "active" : ""
+                    }"
+                    src="${API_URL.replace(/\/api\/?$/, "")}${escapeHTML(item.image)}"
+                    alt="${escapeHTML(product.name)}"
+                    data-image-index="${index}"
+                  >
+                `,
+              )
+              .join("")}
+          </div>
+
+          <button
+            type="button"
+            class="carousel-button carousel-next"
+            aria-label="Próxima imagem"
+          >
+            ›
+          </button>
+        </div>
+      `
+      : `
+        <div class="product-image-placeholder">
+          <span>
+            Produto
+          </span>
+        </div>
+      `;
 
   article.innerHTML = `
 
@@ -112,14 +260,17 @@ function createProductCard(product) {
 
         <div class="product-info">
 
-            <h3 class="product-name">
-                ${escapeHTML(product.name)}
-            </h3>
+              <h3 class="product-name">
+                  ${escapeHTML(product.name)}
+              </h3>
 
+              <p class="product-volume">
+                  ${escapeHTML(product.volume || "")}
+              </p>
 
-            <p class="product-description">
-                ${escapeHTML(product.description || "")}
-            </p>
+              <p class="product-description">
+                  ${escapeHTML(product.description || "")}
+              </p>
 
 
             <div class="product-footer">
@@ -129,14 +280,19 @@ function createProductCard(product) {
                 </strong>
 
 
+              <div class="product-buttons">
+
                 <button
-                    type="button"
-                    class="add-to-cart-button"
-                    data-product-id="${escapeHTML(product.id)}"
-                    ${!hasStock ? "disabled" : ""}
+                  type="button"
+                  class="add-to-cart-button"
+                  data-product-id="${escapeHTML(product.id)}"
+                  ${!hasStock ? "disabled" : ""}
                 >
-                    ${hasStock ? "Adicionar ao carrinho" : "Sem estoque"}
+                  ${hasStock ? "Adicionar ao carrinho" : "Sem estoque"}
                 </button>
+
+
+              </div>
 
             </div>
 
@@ -145,8 +301,36 @@ function createProductCard(product) {
     `;
 
   setupAddToCartButton(article);
+  setupBuyNowButton(article);
+  setupProductCarousel(article);
 
   return article;
+}
+
+/* =========================================================
+    RENDERIZAR RESULTADOS DOS FILTROS
+========================================================= */
+
+function renderProductCards(productsToRender) {
+  if (!productsContainer) {
+    return;
+  }
+
+  productsContainer.innerHTML = "";
+
+  displayedProducts = [...productsToRender];
+
+  if (productsToRender.length === 0) {
+    showEmptyProducts();
+    return;
+  }
+
+  hideEmptyProducts();
+
+  productsToRender.forEach((product) => {
+    const card = createProductCard(product);
+    productsContainer.appendChild(card);
+  });
 }
 
 /* =========================================================
@@ -196,6 +380,92 @@ function setupAddToCartButton(card) {
   });
 }
 
+function setupBuyNowButton(card) {
+  const button = card.querySelector(".buy-now-button");
+
+  if (!button) {
+    return;
+  }
+
+  button.addEventListener("click", () => {
+    const productId = button.dataset.productId;
+
+    const product = products.find(
+      (item) => String(item.id) === String(productId),
+    );
+
+    if (!product) {
+      console.error("Produto não encontrado:", productId);
+      return;
+    }
+
+    if (Number(product.stock) <= 0) {
+      return;
+    }
+
+    if (typeof window.addToCart !== "function") {
+      console.error(
+        "A função addToCart não está disponível. " +
+          "Verifique se carrinho.js foi carregado.",
+      );
+
+      return;
+    }
+
+    window.addToCart(product);
+
+    window.location.href = "carrinho.html";
+  });
+}
+
+function setupProductCarousel(card) {
+  const images = card.querySelectorAll(".product-carousel-image");
+
+  const previousButton = card.querySelector(".carousel-prev");
+  const nextButton = card.querySelector(".carousel-next");
+
+  if (!previousButton || !nextButton) {
+    return;
+  }
+
+  if (images.length <= 1) {
+    previousButton.style.display = "none";
+    nextButton.style.display = "none";
+    return;
+  }
+
+  let currentIndex = 0;
+
+  function showImage(index) {
+    images.forEach((image, imageIndex) => {
+      const isActive = imageIndex === index;
+
+      image.classList.toggle("active", isActive);
+
+      // Correção específica da página de produtos.
+      if (window.location.pathname.endsWith("/produtos.html")) {
+        image.style.setProperty(
+          "display",
+          isActive ? "block" : "none",
+          "important",
+        );
+      }
+    });
+  }
+
+  showImage(currentIndex);
+
+  previousButton.addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showImage(currentIndex);
+  });
+
+  nextButton.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    showImage(currentIndex);
+  });
+}
+
 /* =========================================================
     FEEDBACK DO BOTÃO
 ========================================================= */
@@ -227,28 +497,102 @@ function setupProductSearch() {
 }
 
 function handleProductSearch(event) {
-  const searchTerm = event.target.value.trim().toLowerCase();
+  activeSearchTerm = event.target.value.trim().toLowerCase();
 
-  if (!searchTerm) {
-    renderProducts(products);
-
-    return;
-  }
-
-  const filteredProducts = products.filter((product) => {
-    const name = String(product.name || "").toLowerCase();
-
-    const description = String(product.description || "").toLowerCase();
-
-    return name.includes(searchTerm) || description.includes(searchTerm);
-  });
-
-  renderProducts(filteredProducts);
+  applyProductFilters();
 }
 
 /* =========================================================
     PRODUTOS VAZIOS
 ========================================================= */
+
+/* =========================================================
+    FILTRO DE PREÇO
+========================================================= */
+
+function setupPriceFilters() {
+  const priceCheckboxes = document.querySelectorAll('input[name="preco"]');
+
+  priceCheckboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      activePriceFilters = Array.from(priceCheckboxes)
+        .filter((item) => item.checked)
+        .map((item) => item.value);
+
+      applyProductFilters();
+    });
+  });
+}
+
+/* =========================================================
+    ORDENAÇÃO
+========================================================= */
+
+function setupProductSorting() {
+  const sortSelect = document.getElementById("sort-select");
+
+  if (!sortSelect) {
+    return;
+  }
+
+  sortSelect.addEventListener("change", applyProductFilters);
+}
+
+function applyProductFilters() {
+  let filteredProducts = [...products];
+
+  const category = new URLSearchParams(window.location.search).get("categoria");
+
+  if (category) {
+    filteredProducts = filteredProducts.filter((product) =>
+      (product.sections || []).includes(category),
+    );
+  }
+
+  // FILTRO DE PESQUISA
+  if (activeSearchTerm) {
+    filteredProducts = filteredProducts.filter((product) =>
+      product.name.toLowerCase().includes(activeSearchTerm),
+    );
+  }
+
+  // FILTRO DE PREÇO
+  if (activePriceFilters.length > 0) {
+    filteredProducts = filteredProducts.filter((product) => {
+      const price = Number(product.price);
+
+      return activePriceFilters.some((range) => {
+        const [min, max] = range.split("-").map(Number);
+
+        if (min === 0) {
+          return price <= max;
+        }
+
+        return price > min && price <= max;
+      });
+    });
+  }
+
+  // ORDENAÇÃO DOS PRODUTOS
+  const sortSelect = document.getElementById("sort-select");
+  const sortOption = sortSelect ? sortSelect.value : "";
+
+  if (sortOption === "menor-preco") {
+    filteredProducts.sort((a, b) => Number(a.price) - Number(b.price));
+  }
+
+  if (sortOption === "maior-preco") {
+    filteredProducts.sort((a, b) => Number(b.price) - Number(a.price));
+  }
+
+  if (sortOption === "lancamentos" || sortOption === "novo") {
+    filteredProducts.sort(
+      (a, b) => new Date(b.created_at) - new Date(a.created_at),
+    );
+  }
+
+  renderProductCards(filteredProducts);
+}
 
 function showEmptyProducts() {
   if (!emptyProducts) {
@@ -325,8 +669,72 @@ function setProducts(newProducts) {
 
   products.push(...newProducts);
 
+  console.log("Produtos recebidos para renderizar:", products);
+
   renderProducts(products);
 }
+
+function setupCategoryActiveLink() {
+  const category = new URLSearchParams(window.location.search).get("categoria");
+
+  const categoryLinks = document.querySelectorAll(
+    '.sidebar-filters .filter-list a[href*="categoria="]',
+  );
+
+  categoryLinks.forEach((link) => {
+    const linkCategory = new URL(link.href).searchParams.get("categoria");
+
+    if (linkCategory === category) {
+      link.classList.add("active");
+    } else {
+      link.classList.remove("active");
+    }
+  });
+}
+
+function setupCategoryHeader() {
+  const category = new URLSearchParams(window.location.search).get("categoria");
+
+  const categories = {
+    floral: {
+      title: "Categoria: Floral",
+      description: "Produtos com fragrâncias suaves, marcantes e envolventes.",
+      icon: "fa-spa",
+    },
+    citrico: {
+      title: "Categoria: Cítrico",
+      description: "Produtos com fragrâncias cítricas, frescas e revigorantes.",
+      icon: "fa-lemon",
+    },
+    amadeirado: {
+      title: "Categoria: Amadeirado",
+      description:
+        "Produtos com fragrâncias amadeiradas, intensas e sofisticadas.",
+      icon: "fa-tree",
+    },
+    ervas: {
+      title: "Categoria: Ervas",
+      description: "Produtos com fragrâncias herbais, naturais e refrescantes.",
+      icon: "fa-leaf",
+    },
+  };
+
+  const selectedCategory = categories[category];
+
+  const title = document.getElementById("category-title");
+  const description = document.getElementById("category-description");
+  const icon = document.getElementById("category-icon");
+
+  if (selectedCategory && title && description && icon) {
+    title.textContent = selectedCategory.title;
+    description.textContent = selectedCategory.description;
+    icon.className = `fa-solid ${selectedCategory.icon}`;
+  }
+}
+
+setupCategoryHeader();
+
+setupCategoryActiveLink();
 
 /* =========================================================
     EXPORTAÇÕES GLOBAIS

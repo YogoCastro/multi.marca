@@ -2,7 +2,15 @@ const productService = require("../services/productService");
 
 const createProduct = async (req, res) => {
   try {
-    const { name, description, price, stock, image } = req.body;
+    const { name, description, price, stock, volume, sections } = req.body;
+
+    const productSections = sections ? [].concat(sections) : [];
+
+    console.log("ARQUIVOS RECEBIDOS:", req.files);
+
+    const image = req.files?.length
+      ? `/uploads/products/${req.files[0].filename}`
+      : undefined;
 
     if (!name || price === undefined || stock === undefined) {
       return res.status(400).json({
@@ -10,12 +18,19 @@ const createProduct = async (req, res) => {
       });
     }
 
+    const images = req.files
+      ? req.files.map((file) => `/uploads/products/${file.filename}`)
+      : [];
+
     const product = await productService.createProduct({
       name,
       description,
       price,
       stock,
+      volume,
       image,
+      images,
+      sections: productSections,
     });
 
     res.status(201).json({
@@ -75,7 +90,14 @@ const updateProduct = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const { name, description, price, stock, image } = req.body;
+    const { name, description, price, stock, volume, sections } = req.body;
+
+    const productSections = sections ? [].concat(sections) : [];
+
+    const image =
+      req.files && req.files.length > 0
+        ? `/uploads/products/${req.files[0].filename}`
+        : undefined;
 
     if (!name || price === undefined || stock === undefined) {
       return res.status(400).json({
@@ -88,7 +110,9 @@ const updateProduct = async (req, res) => {
       description,
       price,
       stock,
+      volume,
       image,
+      sections: productSections,
     });
 
     if (!product) {

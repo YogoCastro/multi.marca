@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="../css/admin.css" />
   </head>
 
-  <body class="admin-page">
+  <body class="admin-page admin-product-form-page">
     <div class="admin-layout">
       <aside class="admin-sidebar">
         <div class="admin-brand">
@@ -131,19 +131,33 @@
                   />
                 </div>
 
+                <!-- NOVO CAMPO VOLUME -->
+                <div class="admin-form-group">
+                  <label for="product-volume">Volume</label>
+
+                  <select id="product-volume" name="volume" required>
+                    <option value="">Selecione o volume</option>
+                    <option value="100ml">100ml</option>
+                    <option value="150ml">150ml</option>
+                    <option value="200ml">200ml</option>
+                    <option value="250ml">250ml</option>
+                    <option value="300ml">300ml</option>
+                  </select>
+                </div>
+
                 <div class="admin-form-group">
                   <label for="product-image"> Imagem </label>
-
                   <input
-                    type="text"
+                    type="file"
                     id="product-image"
                     name="image"
-                    placeholder="camisa-multicheiros.jpg"
+                    accept="image/*"
+                    multiple
                   />
                 </div>
 
                 <div class="admin-form-group admin-form-full">
-                  <label for="product-description"> Descrição </label>
+                  <label for="product-description">Descrição</label>
 
                   <textarea
                     id="product-description"
@@ -151,6 +165,40 @@
                     rows="5"
                     placeholder="Descrição do produto..."
                   ></textarea>
+                </div>
+
+                <div class="admin-form-group admin-form-full">
+                  <label>Seção de destino</label>
+
+                  <label>
+                    <input
+                      type="radio"
+                      name="sections"
+                      value="mais-desejados"
+                      required
+                    />
+                    Mais desejados
+                  </label>
+
+                  <label>
+                    <input type="radio" name="sections" value="floral" />
+                    Floral
+                  </label>
+
+                  <label>
+                    <input type="radio" name="sections" value="citrico" />
+                    Cítrico
+                  </label>
+
+                  <label>
+                    <input type="radio" name="sections" value="amadeirado" />
+                    Amadeirado
+                  </label>
+
+                  <label>
+                    <input type="radio" name="sections" value="ervas" />
+                    Ervas
+                  </label>
                 </div>
               </div>
 
@@ -172,5 +220,8 @@
     <script src="../js/api.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/admin.js"></script>
+
+    <!-- Container de notificações -->
+    <div id="toast-container" class="toast-container"></div>
   </body>
 </html>
