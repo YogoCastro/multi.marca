@@ -294,5 +294,134 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
 
+  // Busca e exibe os pedidos do cliente
+  async function loadUserOrders() {
+    const ordersList = document.getElementById("orders-list");
+    const ordersEmpty = document.getElementById("orders-empty");
+
+    try {
+      const response = await fetch(`${API_URL}/orders`, {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${session.token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Não foi possível carregar os pedidos.");
+      }
+
+      const data = await response.json();
+      const orders = data.orders || [];
+
+      ordersList.innerHTML = "";
+
+      // Se não houver pedidos, mantém a mensagem de estado vazio
+      if (orders.length === 0) {
+        ordersEmpty.hidden = false;
+        ordersList.hidden = true;
+        return;
+      }
+
+      // Agrupa os itens pelo ID do pedido
+      const groupedOrders = new Map();
+
+      orders.forEach((item) => {
+        if (!groupedOrders.has(item.id)) {
+          groupedOrders.set(item.id, {
+            id: item.id,
+            total: item.total,
+            status: item.status,
+            created_at: item.created_at,
+            items: [],
+          });
+        }
+
+        groupedOrders.get(item.id).items.push(item);
+      });
+
+      const formatPrice = (value) =>
+        Number(value).toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        });
+
+      const statusLabels = {
+        PENDING: "Pendente",
+        PAID: "Pago",
+        SHIPPED: "Enviado",
+        DELIVERED: "Entregue",
+        CANCELLED: "Cancelado",
+      };
+
+      // Cria um cartão para cada pedido
+      groupedOrders.forEach((order) => {
+        const orderCard = document.createElement("article");
+        orderCard.className = "order-card";
+
+        const orderHeader = document.createElement("div");
+        orderHeader.className = "order-card-header";
+
+        const orderTitle = document.createElement("h3");
+        orderTitle.textContent = `Pedido #${order.id}`;
+
+        const orderStatus = document.createElement("span");
+        orderStatus.className = "order-status";
+        orderStatus.textContent = statusLabels[order.status] || order.status;
+
+        const orderDate = document.createElement("p");
+        orderDate.className = "order-date";
+        orderDate.textContent = new Date(order.created_at).toLocaleDateString(
+          "pt-BR",
+        );
+
+        orderHeader.append(orderTitle, orderStatus);
+
+        const itemsContainer = document.createElement("div");
+        itemsContainer.className = "order-items";
+
+        order.items.forEach((item) => {
+          const itemRow = document.createElement("div");
+          itemRow.className = "order-item";
+
+          const itemName = document.createElement("span");
+          itemName.textContent = `${item.name} (${item.quantity}x)`;
+
+          const itemPrice = document.createElement("span");
+          itemPrice.textContent = formatPrice(
+            Number(item.price) * Number(item.quantity),
+          );
+
+          itemRow.append(itemName, itemPrice);
+          itemsContainer.appendChild(itemRow);
+        });
+
+        const orderTotal = document.createElement("div");
+        orderTotal.className = "order-total";
+
+        const totalLabel = document.createElement("strong");
+        totalLabel.textContent = "Total do pedido:";
+
+        const totalValue = document.createElement("strong");
+        totalValue.textContent = formatPrice(order.total);
+
+        orderTotal.append(totalLabel, totalValue);
+
+        orderCard.append(orderHeader, orderDate, itemsContainer, orderTotal);
+
+        ordersList.appendChild(orderCard);
+      });
+
+      ordersEmpty.hidden = true;
+      ordersList.hidden = false;
+    } catch (error) {
+      console.error("Erro ao carregar pedidos:", error);
+      ordersList.textContent = "Não foi possível carregar seus pedidos.";
+      ordersList.hidden = false;
+      ordersEmpty.hidden = true;
+    }
+  }
+
   await loadUserProfile();
+  await loadUserOrders();
 });

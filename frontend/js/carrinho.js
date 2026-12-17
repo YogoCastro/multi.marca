@@ -475,7 +475,12 @@ function createCartItem(product) {
   const subtotal = product.price * product.quantity;
 
   const imageUrl = product.image
-    ? `http://localhost:4000${product.image}`
+    ? `${
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1"
+          ? "http://localhost:4000"
+          : ""
+      }${product.image}`
     : null;
 
   const imageHTML = product.image

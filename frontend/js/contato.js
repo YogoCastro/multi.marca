@@ -37,7 +37,7 @@ if (contactForm) {
       botao.disabled = true;
       botao.innerHTML = "Enviando...";
 
-      const resposta = await fetch("http://127.0.0.1:4000/api/contact", {
+      const resposta = await fetch(`${API_URL}/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

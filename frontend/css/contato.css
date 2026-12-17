@@ -7,7 +7,7 @@
     width: 100%;
     min-height: 320px;
     /* Utiliza a imagem com a vela e o difusor de ambiente */
-    background-image: url('../assets/images/fale-conosco-bg.jpg'); 
+    background-image: url('../assets/images/fale-conosco-bg.jpg');
     background-size: cover;
     background-position: center right;
     display: flex;
@@ -20,9 +20,9 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        90deg, 
-        rgba(65, 34, 16, 0.82) 0%, 
-        rgba(65, 34, 16, 0.5) 45%, 
+        90deg,
+        rgba(65, 34, 16, 0.82) 0%,
+        rgba(65, 34, 16, 0.5) 45%,
         rgba(65, 34, 16, 0) 80%
     );
     z-index: 1;

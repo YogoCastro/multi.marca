@@ -720,3 +720,460 @@
     width: 100%;
   }
 }
+
+/* ========================================
+   GERENCIAMENTO DE PEDIDOS
+======================================== */
+
+.admin-orders-page .orders-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.admin-orders-page .orders-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.admin-orders-page .orders-search,
+.admin-orders-page .orders-status-filter {
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #e2d8cd;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #4b382b;
+  font: inherit;
+  outline: none;
+}
+
+.admin-orders-page .orders-search {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-orders-page .orders-status-filter {
+  min-width: 170px;
+  cursor: pointer;
+}
+
+.admin-orders-page .orders-search:focus,
+.admin-orders-page .orders-status-filter:focus {
+  border-color: #8b3e23;
+  box-shadow: 0 0 0 3px rgba(139, 62, 35, 0.1);
+}
+
+.admin-orders-page .orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-orders-page .orders-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+}
+
+.admin-orders-page .orders-table th,
+.admin-orders-page .orders-table td {
+  padding: 15px 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee6de;
+  white-space: nowrap;
+}
+
+.admin-orders-page .orders-table th {
+  color: #806b5b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-orders-page .orders-table td {
+  color: #4b382b;
+  font-size: 14px;
+}
+
+.admin-orders-page .order-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-orders-page .order-status.pending {
+  background: #fff2d9;
+  color: #946200;
+}
+
+.admin-orders-page .order-status.paid {
+  background: #e5f1ff;
+  color: #245b91;
+}
+
+.admin-orders-page .order-status.shipped {
+  background: #eee8ff;
+  color: #6546a5;
+}
+
+.admin-orders-page .order-status.delivered {
+  background: #e3f4e8;
+  color: #287341;
+}
+
+.admin-orders-page .order-status.cancelled {
+  background: #fce8e6;
+  color: #a33b32;
+}
+
+.admin-orders-page .order-action-button {
+  padding: 8px 11px;
+  border: 1px solid #d9c7b7;
+  border-radius: 7px;
+  background: #fffdfa;
+  color: #795238;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-orders-page .order-action-button:hover {
+  background: #795238;
+  color: #fff;
+}
+
+.admin-orders-page .order-details {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #e2d8cd;
+  border-radius: 12px;
+  background: #fffdfa;
+}
+
+.admin-orders-page .order-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-orders-page .order-details-content {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-orders-page .order-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f7f3ef;
+}
+
+.admin-orders-page .order-detail-item p {
+  margin: 4px 0 0;
+  color: #806b5b;
+  font-size: 13px;
+}
+
+.admin-orders-page .order-empty {
+  padding: 35px 15px;
+  text-align: center;
+  color: #806b5b;
+}
+
+/* Responsividade */
+
+@media (max-width: 650px) {
+  .admin-orders-page .orders-toolbar,
+  .admin-orders-page .orders-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-orders-page .orders-search,
+  .admin-orders-page .orders-status-filter {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-orders-page .order-details {
+    padding: 15px;
+  }
+
+  .admin-orders-page .order-detail-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ========================================
+   DASHBOARD ADMINISTRATIVO - MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+  /* Barra lateral */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-sidebar {
+    padding-bottom: 0;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-brand {
+    padding: 18px 20px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-navigation {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-nav-title {
+    grid-column: 1 / -1;
+    margin: 10px 0 5px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-nav-link {
+    margin: 0;
+    min-width: 0;
+    font-size: 0.85rem;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-sidebar-footer {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-sidebar-action {
+    justify-content: center;
+    font-size: 0.85rem;
+  }
+
+  /* Cabeçalho */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-header-content {
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-header
+    h1 {
+    font-size: 1.65rem;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-header-actions
+    a {
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Conteúdo */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-content {
+    padding: 20px 16px;
+  }
+
+  /* Indicadores */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-stat-card {
+    padding: 15px 12px;
+    gap: 8px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-stat-value {
+    font-size: 1.3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-stat-description {
+    font-size: 0.68rem;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-stat-icon {
+    font-size: 1.4rem;
+  }
+
+  /* Painéis */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-panel {
+    padding: 17px 14px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-panel-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-panel-header
+    h2 {
+    font-size: 1rem;
+  }
+
+  /* Tabelas */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-table-wrapper {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-table {
+    min-width: 580px;
+    width: 580px;
+  }
+
+  /* Ações rápidas */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-quick-action {
+    padding: 12px 10px;
+  }
+
+  /* Estoque */
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-stock-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* Celulares muito estreitos */
+@media (max-width: 380px) {
+  .admin-page:not(.admin-orders-page):not(.admin-product-form-page)
+    .admin-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Filtro de status dos pedidos */
+
+/* ========================================
+   DROPDOWN PERSONALIZADO - FILTRO DE PEDIDOS
+======================================== */
+
+.custom-status-filter {
+  position: relative;
+  width: 100%;
+}
+
+.custom-status-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 200px;
+  padding: 12px 14px;
+  border: 1px solid #e5d5c9;
+  border-radius: 8px;
+  background: #fff;
+  color: #78350f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.custom-status-button:hover,
+.custom-status-button[aria-expanded="true"] {
+  border-color: #8b3e23;
+}
+
+.custom-status-arrow {
+  transition: transform 0.2s ease;
+}
+
+.custom-status-button[aria-expanded="true"] .custom-status-arrow {
+  transform: rotate(180deg);
+}
+
+.custom-status-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 200px;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  border: 1px solid #e5d5c9;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.custom-status-options[hidden] {
+  display: none;
+}
+
+.custom-status-options button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #5b3525;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.custom-status-options button:hover,
+.custom-status-options button:focus {
+  background: #f7f3ef;
+  color: #8b3e23;
+  outline: none;
+}
