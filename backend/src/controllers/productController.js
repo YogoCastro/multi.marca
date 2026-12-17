@@ -1,5 +1,14 @@
 const productService = require("../services/productService");
 
+// Obtém o caminho da imagem conforme o armazenamento utilizado
+const getImagePath = (file) => {
+  if (file.path && file.path.startsWith("https://")) {
+    return file.path;
+  }
+
+  return `/uploads/products/${file.filename}`;
+};
+
 const createProduct = async (req, res) => {
   try {
     const { name, description, price, stock, volume, sections } = req.body;
@@ -8,9 +17,7 @@ const createProduct = async (req, res) => {
 
     console.log("ARQUIVOS RECEBIDOS:", req.files);
 
-    const image = req.files?.length
-      ? `/uploads/products/${req.files[0].filename}`
-      : undefined;
+    const image = req.files?.length ? getImagePath(req.files[0]) : undefined;
 
     if (!name || price === undefined || stock === undefined) {
       return res.status(400).json({
@@ -18,9 +25,7 @@ const createProduct = async (req, res) => {
       });
     }
 
-    const images = req.files
-      ? req.files.map((file) => `/uploads/products/${file.filename}`)
-      : [];
+    const images = req.files ? req.files.map((file) => getImagePath(file)) : [];
 
     const product = await productService.createProduct({
       name,
@@ -96,7 +101,7 @@ const updateProduct = async (req, res) => {
 
     const image =
       req.files && req.files.length > 0
-        ? `/uploads/products/${req.files[0].filename}`
+        ? getImagePath(req.files[0])
         : undefined;
 
     if (!name || price === undefined || stock === undefined) {

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pedidos | Multicheiros</title>
+
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+
+  <body class="admin-page admin-orders-page">
+    <div class="admin-layout">
+      <!-- SIDEBAR -->
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <a href="../index.html" class="admin-logo"> MULTICHEIROS </a>
+
+          <span class="admin-label">ADMIN</span>
+        </div>
+
+        <nav class="admin-navigation">
+          <span class="admin-nav-title">PAINEL</span>
+
+          <a href="index.html" class="admin-nav-link">
+            <span class="admin-nav-icon">▦</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="produtos.html" class="admin-nav-link">
+            <span class="admin-nav-icon">◫</span>
+            <span>Produtos</span>
+          </a>
+
+          <a href="usuarios.html" class="admin-nav-link">
+            <span class="admin-nav-icon">◉</span>
+            <span>Usuários</span>
+          </a>
+
+          <a href="pedidos.html" class="admin-nav-link active">
+            <span class="admin-nav-icon">≡</span>
+            <span>Pedidos</span>
+          </a>
+
+          <span class="admin-nav-title">GERENCIAMENTO</span>
+
+          <a href="produto-form.html" class="admin-nav-link">
+            <span class="admin-nav-icon">+</span>
+            <span>Novo produto</span>
+          </a>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+          <a href="../index.html" class="admin-sidebar-action">
+            <span>←</span>
+            <span>Voltar para loja</span>
+          </a>
+
+          <button
+            type="button"
+            class="admin-sidebar-action admin-logout"
+            id="admin-logout"
+          >
+            <span>↪</span>
+            <span>Sair</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-content">
+            <div>
+              <span class="admin-page-label"> PAINEL ADMINISTRATIVO </span>
+
+              <h1>Gerenciamento de pedidos</h1>
+
+              <p>Acompanhe e gerencie os pedidos realizados na loja.</p>
+            </div>
+
+            <div class="admin-header-actions">
+              <a href="index.html" class="admin-store-button">
+                Voltar ao painel
+              </a>
+            </div>
+          </div>
+        </header>
+
+        <div class="admin-content">
+          <!-- INDICADORES -->
+          <section class="admin-stats">
+            <article class="admin-stat-card">
+              <div class="admin-stat-info">
+                <span class="admin-stat-label">Total de pedidos</span>
+                <strong class="admin-stat-value" id="orders-total">0</strong>
+                <span class="admin-stat-description">
+                  Pedidos registrados
+                </span>
+              </div>
+              <div class="admin-stat-icon">≡</div>
+            </article>
+
+            <article class="admin-stat-card">
+              <div class="admin-stat-info">
+                <span class="admin-stat-label">Pendentes</span>
+                <strong class="admin-stat-value" id="orders-pending">0</strong>
+                <span class="admin-stat-description">
+                  Aguardando processamento
+                </span>
+              </div>
+              <div class="admin-stat-icon">◷</div>
+            </article>
+
+            <article class="admin-stat-card">
+              <div class="admin-stat-info">
+                <span class="admin-stat-label">Enviados</span>
+                <strong class="admin-stat-value" id="orders-shipped">0</strong>
+                <span class="admin-stat-description"> Em transporte </span>
+              </div>
+              <div class="admin-stat-icon">➜</div>
+            </article>
+
+            <article class="admin-stat-card">
+              <div class="admin-stat-info">
+                <span class="admin-stat-label">Entregues</span>
+                <strong class="admin-stat-value" id="orders-delivered"
+                  >0</strong
+                >
+                <span class="admin-stat-description"> Pedidos concluídos </span>
+              </div>
+              <div class="admin-stat-icon">✓</div>
+            </article>
+          </section>
+
+          <!-- LISTAGEM DE PEDIDOS -->
+          <section class="admin-panel">
+            <div class="admin-panel-header">
+              <div>
+                <h2>Todos os pedidos</h2>
+                <p>Consulte os pedidos e atualize seus status.</p>
+              </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="admin-orders-filters">
+              <div class="admin-orders-search">
+                <label for="orders-search">Buscar pedido</label>
+
+                <input
+                  type="search"
+                  id="orders-search"
+                  placeholder="Número do pedido ou cliente..."
+                />
+              </div>
+
+              <div class="admin-orders-status-filter">
+                <label>Filtrar por status</label>
+
+                <div class="custom-status-filter" id="custom-status-filter">
+                  <button
+                    type="button"
+                    class="custom-status-button"
+                    id="orders-status-button"
+                    aria-expanded="false"
+                  >
+                    <span id="orders-status-label">Todos os pedidos</span>
+                    <span class="custom-status-arrow">⌄</span>
+                  </button>
+
+                  <div
+                    class="custom-status-options"
+                    id="orders-status-options"
+                    hidden
+                  >
+                    <button type="button" data-status="ALL">
+                      Todos os pedidos
+                    </button>
+                    <button type="button" data-status="PENDING">
+                      Pendente
+                    </button>
+                    <button type="button" data-status="PAID">Pago</button>
+                    <button type="button" data-status="SHIPPED">Enviado</button>
+                    <button type="button" data-status="DELIVERED">
+                      Entregue
+                    </button>
+                    <button type="button" data-status="CANCELLED">
+                      Cancelado
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TABELA -->
+            <div class="admin-table-wrapper">
+              <table class="admin-table admin-orders-table">
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Data</th>
+                    <th>Valor</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="orders-table">
+                  <tr class="admin-table-empty">
+                    <td colspan="6">Carregando pedidos...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- DETALHES DO PEDIDO -->
+          <section
+            class="admin-panel admin-order-details"
+            id="order-details"
+            hidden
+          >
+            <div class="admin-panel-header">
+              <div>
+                <h2>Detalhes do pedido</h2>
+                <p id="order-details-subtitle">
+                  Informações do pedido selecionado.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                class="admin-order-close"
+                id="close-order-details"
+              >
+                Fechar
+              </button>
+            </div>
+
+            <div id="order-details-content"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- NOTIFICAÇÕES -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

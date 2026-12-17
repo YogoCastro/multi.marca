@@ -1008,9 +1008,9 @@
   position: relative;
   overflow: hidden;
 
-  /* Opcional: Se quiseres adicionar os desenhos de folhas nas laterais, 
+  /* Opcional: Se quiseres adicionar os desenhos de folhas nas laterais,
      podes colocar imagens PNG transparentes de folhas aqui: */
-  /* 
+  /*
   background-image: url('caminho/folhas-esquerda.png'), url('caminho/folhas-direita.png');
   background-position: left bottom, right bottom;
   background-repeat: no-repeat, no-repeat;
@@ -1433,5 +1433,42 @@
 
   .add-cart-button {
     width: 100%;
+  }
+}
+
+/* =========================================================
+   RESPONSIVIDADE DO CABEÇALHO DOS PRODUTOS
+========================================================= */
+
+@media (max-width: 576px) {
+  .products-section {
+    padding: 40px 16px;
+  }
+
+  .products-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .header-titles {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .products-header h2 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  .view-all-link {
+    align-self: flex-start;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .view-all-link i {
+    flex-shrink: 0;
   }
 }
