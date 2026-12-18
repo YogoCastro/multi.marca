@@ -24,6 +24,10 @@ app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
 app.get("/", (req, res) => {
+  if (process.env.VERCEL === "1") {
+    return res.redirect("/index.html");
+  }
+
   res.json({
     message: "API Multicheiros funcionando!",
   });
