@@ -63,6 +63,7 @@ const createProduct = async ({
 };
 
 const getAllProducts = async () => {
+  // 1. Buscar todos os produtos ativos
   const [products] = await pool.query(
     `SELECT
         id,
@@ -78,29 +79,71 @@ const getAllProducts = async () => {
       ORDER BY id DESC`,
   );
 
+  if (products.length === 0) {
+    return [];
+  }
+
+  // IDs dos produtos encontrados
+  const productIds = products.map((product) => product.id);
+  const placeholders = productIds.map(() => "?").join(", ");
+
+  // 2. Buscar todas as imagens de uma vez
+  const [images] = await pool.query(
+    `SELECT id, product_id, image
+     FROM product_images
+     WHERE product_id IN (${placeholders})
+     ORDER BY id ASC`,
+    productIds,
+  );
+
+  // 3. Buscar todas as categorias de uma vez
+  const [sections] = await pool.query(
+    `SELECT
+        product_sections.product_id,
+        store_sections.slug
+     FROM product_sections
+     INNER JOIN store_sections
+       ON product_sections.section_id = store_sections.id
+     WHERE product_sections.product_id IN (${placeholders})`,
+    productIds,
+  );
+
+  // Associar imagens e categorias aos respectivos produtos
+  // Organizar imagens por produto
+  const imagesByProduct = new Map();
+
+  for (const item of images) {
+    const key = String(item.product_id);
+
+    if (!imagesByProduct.has(key)) {
+      imagesByProduct.set(key, []);
+    }
+
+    imagesByProduct.get(key).push({
+      id: item.id,
+      image: item.image,
+    });
+  }
+
+  // Organizar categorias por produto
+  const sectionsByProduct = new Map();
+
+  for (const item of sections) {
+    const key = String(item.product_id);
+
+    if (!sectionsByProduct.has(key)) {
+      sectionsByProduct.set(key, []);
+    }
+
+    sectionsByProduct.get(key).push(item.slug);
+  }
+
+  // Associar imagens e categorias aos respectivos produtos
   for (const product of products) {
-    const [images] = await pool.query(
-      `SELECT
-          id,
-          image
-        FROM product_images
-        WHERE product_id = ?
-        ORDER BY id ASC`,
-      [product.id],
-    );
+    const key = String(product.id);
 
-    product.images = images;
-
-    const [sections] = await pool.query(
-      `SELECT store_sections.slug
-        FROM product_sections
-        INNER JOIN store_sections
-          ON product_sections.section_id = store_sections.id
-        WHERE product_sections.product_id = ?`,
-      [product.id],
-    );
-
-    product.sections = sections.map((section) => section.slug);
+    product.images = imagesByProduct.get(key) || [];
+    product.sections = sectionsByProduct.get(key) || [];
   }
 
   return products;
