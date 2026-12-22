@@ -9,6 +9,7 @@ const pool = mysql.createPool({
   port: process.env.DB_PORT,
 
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined,
+  allowPublicKeyRetrieval: process.env.DB_SSL !== "true",
 
   waitForConnections: true,
   connectionLimit: 10,
