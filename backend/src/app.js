@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const pool = require("./config/database");
 const authRoutes = require("./routes/authRoutes");
@@ -22,6 +23,10 @@ app.use(
 app.use(express.json());
 
 app.use("/uploads", express.static("uploads"));
+
+if (process.env.VERCEL === "1") {
+  app.use(express.static(path.resolve(__dirname, "../../public")));
+}
 
 app.get("/", (req, res) => {
   if (process.env.VERCEL === "1") {
