@@ -161,7 +161,7 @@ const getProductById = async (id) => {
         image,
         created_at
      FROM products
-     WHERE id = ?`,
+     WHERE id = ? AND active = TRUE`,
     [id],
   );
 
@@ -169,6 +169,16 @@ const getProductById = async (id) => {
     return null;
   }
 
+  // Buscar todas as imagens adicionais do produto
+  const [images] = await pool.query(
+    `SELECT id, product_id, image
+     FROM product_images
+     WHERE product_id = ?
+     ORDER BY id ASC`,
+    [id],
+  );
+
+  // Buscar categorias do produto
   const [sections] = await pool.query(
     `SELECT store_sections.slug
      FROM product_sections
@@ -178,6 +188,7 @@ const getProductById = async (id) => {
     [id],
   );
 
+  products[0].images = images;
   products[0].sections = sections.map((section) => section.slug);
 
   return products[0];

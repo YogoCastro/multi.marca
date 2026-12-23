@@ -198,10 +198,17 @@ function saveCart() {
  * });
  */
 
-async function addToCart(product) {
+async function addToCart(product, quantity = 1) {
   if (!product || !product.id) {
     console.error("Produto inválido.");
-    return;
+    return false;
+  }
+
+  const amount = Number(quantity);
+
+  if (!Number.isInteger(amount) || amount < 1) {
+    console.error("Quantidade inválida.");
+    return false;
   }
 
   const session =
@@ -215,7 +222,7 @@ async function addToCart(product) {
     );
 
     if (existingProduct) {
-      existingProduct.quantity += 1;
+      existingProduct.quantity += amount;
     } else {
       cart.push({
         id: product.id,
@@ -223,7 +230,7 @@ async function addToCart(product) {
         price: Number(product.price),
         image: product.image || "",
         description: product.description || "",
-        quantity: 1,
+        quantity: amount,
       });
     }
 
@@ -231,7 +238,7 @@ async function addToCart(product) {
     renderCart();
     showToast("Produto adicionado ao carrinho!");
 
-    return;
+    return true;
   }
 
   // Usuário autenticado: mantém a integração com a API.
@@ -244,7 +251,7 @@ async function addToCart(product) {
       },
       body: JSON.stringify({
         productId: product.id,
-        quantity: 1,
+        quantity: amount,
       }),
     });
 
@@ -256,9 +263,13 @@ async function addToCart(product) {
 
     await loadCartFromAPI();
     showToast("Produto adicionado ao carrinho!");
+
+    return true;
   } catch (error) {
     console.error("Erro ao adicionar ao carrinho:", error);
     alert(error.message);
+
+    return false;
   }
 }
 

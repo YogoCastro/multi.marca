@@ -261,7 +261,9 @@ function createProductCard(product) {
         <div class="product-info">
 
               <h3 class="product-name">
-                  ${escapeHTML(product.name)}
+                  <a href="produto.html?id=${encodeURIComponent(product.id)}">
+                    ${escapeHTML(product.name)}
+                  </a>
               </h3>
 
               <p class="product-volume">

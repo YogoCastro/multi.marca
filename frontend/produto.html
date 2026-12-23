@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Conheça os detalhes dos produtos MULTICHEIROS."
+    />
+    <title>Produto | MULTICHEIROS</title>
+
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/produto.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-container">
+        <a href="index.html" class="header-logo">
+          <div class="logo-text">
+            <h1>MULTICHEIROS</h1>
+            <span>essências • ambientes • experiências</span>
+          </div>
+        </a>
+
+        <nav class="header-nav">
+          <a href="index.html" class="nav-link">Início</a>
+          <a href="produtos.html" class="nav-link active">Produtos</a>
+          <a href="sobre.html" class="nav-link">Sobre</a>
+          <a href="contato.html" class="nav-link">Contato</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="minha-conta.html" class="action-icon">Minha conta</a>
+
+          <a href="carrinho.html" class="action-icon cart-icon-wrapper">
+            Carrinho
+            <span id="cart-count" class="cart-badge">0</span>
+          </a>
+        </div>
+
+        <button class="menu-toggle" type="button" aria-label="Abrir menu">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <main class="product-page">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a>
+        <span>/</span>
+        <a href="produtos.html">Produtos</a>
+        <span>/</span>
+        <span id="breadcrumb-product">Produto</span>
+      </div>
+
+      <section id="product-details" class="product-details">
+        <div class="product-gallery">
+          <div class="product-thumbnails" id="product-thumbnails"></div>
+
+          <div class="product-main-image">
+            <img id="product-image" src="" alt="Imagem do produto" />
+          </div>
+        </div>
+
+        <div class="product-information">
+          <span class="product-category" id="product-category"></span>
+
+          <h1 id="product-name">Carregando produto...</h1>
+
+          <div class="product-rating" id="product-rating">
+            Avaliações indisponíveis
+          </div>
+
+          <p class="product-description" id="product-description"></p>
+
+          <p class="product-volume" id="product-volume"></p>
+
+          <div class="product-price" id="product-price"></div>
+
+          <div class="product-stock" id="product-stock"></div>
+
+          <div class="product-purchase">
+            <div class="quantity-control">
+              <button
+                type="button"
+                id="decrease-quantity"
+                aria-label="Diminuir quantidade"
+              >
+                −
+              </button>
+              <input type="number" id="product-quantity" value="1" min="1" />
+              <button
+                type="button"
+                id="increase-quantity"
+                aria-label="Aumentar quantidade"
+              >
+                +
+              </button>
+            </div>
+
+            <button type="button" id="add-to-cart" class="add-to-cart-button">
+              Adicionar ao carrinho
+            </button>
+
+            <button type="button" id="buy-now" class="buy-now-button">
+              Comprar agora
+            </button>
+          </div>
+
+          <div class="product-benefits">
+            <p>Compra segura</p>
+            <p>Qualidade MULTICHEIROS</p>
+            <p>Experiências e essências para seu ambiente</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-reviews">
+        <h2>Avaliações dos clientes</h2>
+        <div id="reviews-container">
+          <p>Ainda não há avaliações disponíveis.</p>
+        </div>
+      </section>
+
+      <section class="related-products">
+        <h2>Você também pode gostar</h2>
+        <div
+          id="related-products-container"
+          class="related-products-grid"
+        ></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 MULTICHEIROS. Todos os direitos reservados.</p>
+      <p>essências • ambientes • experiências</p>
+    </footer>
+
+    <div id="product-error" class="product-error" hidden>
+      Não foi possível carregar este produto.
+      <a href="produtos.html">Voltar aos produtos</a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/produto.js"></script>
+  </body>
+</html>
